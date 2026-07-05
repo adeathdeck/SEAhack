@@ -22,26 +22,33 @@
   .cursor-ripple {
     position: absolute;
     display: block;
-    border: 2px solid rgba(255, 255, 255, 0.8);
-    border-radius: 9999px;
+    border-color: rgba(255, 255, 255, 0.68);
+    border-style: solid;
     pointer-events: none;
-    transform: translate(-50%, -50%) scale(0.1);
-    animation: cursor-ripple 1.2s ease-out forwards;
+    transform: translate(-50%, -50%) rotate(var(--ripple-rotation)) scale(0.12);
+    animation: cursor-ripple 2.4s ease-out forwards;
   }
 }
 
 @keyframes cursor-ripple {
   0% {
-    opacity: 0.75;
-    transform: translate(-50%, -50%) scale(0.1);
+    opacity: 0.72;
+    transform: translate(-50%, -50%) rotate(var(--ripple-rotation)) scale(0.12);
+    filter: blur(0);
+  }
+
+  35% {
+    opacity: 0.46;
   }
 
   65% {
-    opacity: 0.35;
+    opacity: 0.24;
+    filter: blur(0.2px);
   }
 
   100% {
     opacity: 0;
-    transform: translate(-50%, -50%) scale(1.8);
+    transform: translate(-50%, -50%) rotate(calc(var(--ripple-rotation) + 18deg)) scale(2.15);
+    filter: blur(0.8px);
   }
 }

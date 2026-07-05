@@ -248,19 +248,27 @@ export default function App() {
   const lastRippleAt = useRef(0);
 
   const handleHeroPointerMove = (event) => {
-    if (event.timeStamp - lastRippleAt.current < 70) return;
+    if (event.timeStamp - lastRippleAt.current < 120) return;
     lastRippleAt.current = event.timeStamp;
 
     const rect = event.currentTarget.getBoundingClientRect();
-    const size = 90 + Math.round(Math.random() * 70);
+    const width = 90 + Math.round(Math.random() * 110);
+    const height = width * (0.55 + Math.random() * 0.65);
     const ripple = {
       id: `${event.timeStamp}-${event.clientX}-${event.clientY}`,
       x: event.clientX - rect.left,
       y: event.clientY - rect.top,
-      size,
+      width,
+      height,
+      borderRadius: `${38 + Math.round(Math.random() * 28)}% ${45 + Math.round(Math.random() * 35)}% ${
+        35 + Math.round(Math.random() * 30)
+      }% ${50 + Math.round(Math.random() * 25)}%`,
+      borderWidth: 1 + Math.round(Math.random() * 2),
+      rotation: Math.round(Math.random() * 180),
+      duration: 2.2 + Math.random() * 0.8,
     };
 
-    setRipples((current) => [...current.slice(-14), ripple]);
+    setRipples((current) => [...current.slice(-10), ripple]);
   };
 
   const removeRipple = (id) => {
@@ -320,8 +328,12 @@ export default function App() {
               style={{
                 left: ripple.x,
                 top: ripple.y,
-                width: ripple.size,
-                height: ripple.size,
+                width: ripple.width,
+                height: ripple.height,
+                borderRadius: ripple.borderRadius,
+                borderWidth: ripple.borderWidth,
+                animationDuration: `${ripple.duration}s`,
+                '--ripple-rotation': `${ripple.rotation}deg`,
               }}
             />
           ))}
