@@ -1,7 +1,6 @@
 import { useRef, useState } from 'react';
 
 const NAV_LINKS = [
-  { label: 'How It Works', id: 'explanation' },
   { label: 'Events', id: 'events' },
   { label: 'NGOs', id: 'ngos' },
   { label: 'Marketplace', id: 'marketplace' },
@@ -352,6 +351,7 @@ export default function App() {
   const [loginEmail, setLoginEmail] = useState('');
   const [showLoginModal, setShowLoginModal] = useState(false);
   const [showProfileModal, setShowProfileModal] = useState(false);
+  const [coffeeVoucher, setCoffeeVoucher] = useState(null);
   const lastRippleAt = useRef(0);
   const currentStep = HOW_IT_WORKS_STEPS[activeStep];
 
@@ -435,6 +435,16 @@ export default function App() {
         ...profile.purchases,
       ],
     }));
+
+    if (voucher.sponsor === 'Fineprint' && voucher.voucher === 'Coffee Voucher') {
+      setCoffeeVoucher({
+        code: `RIPPLE-${Math.floor(1000 + Math.random() * 9000)}`,
+        sponsor: voucher.sponsor,
+        voucher: voucher.voucher,
+      });
+      return;
+    }
+
     setShowProfileModal(true);
   };
 
@@ -914,6 +924,70 @@ export default function App() {
             >
               Logout
             </button>
+          </div>
+        </div>
+      )}
+
+      {coffeeVoucher && (
+        <div className="fixed inset-0 z-[70] flex items-center justify-center bg-blue-950/70 p-4 backdrop-blur-sm">
+          <div className="w-full max-w-sm overflow-hidden rounded-[2rem] border border-blue-100 bg-white shadow-2xl">
+            <div className="bg-gradient-to-br from-blue-700 to-cyan-500 px-7 py-8 text-center text-white">
+              <p className="text-sm font-black uppercase tracking-[0.25em] text-blue-100">
+                Coffee voucher
+              </p>
+              <h2 className="mt-3 text-3xl font-black">Enjoy your coffee</h2>
+              <p className="mt-2 text-sm font-medium text-blue-50">
+                Show this ticket at Fineprint to redeem.
+              </p>
+            </div>
+
+            <div className="p-7">
+              <div className="mx-auto grid h-44 w-44 grid-cols-7 gap-1 rounded-3xl border-4 border-blue-950 bg-white p-4">
+                {Array.from({ length: 49 }).map((_, index) => {
+                  const filled = [0, 1, 2, 4, 6, 7, 9, 10, 13, 14, 16, 18, 20, 22, 24, 25, 28, 30, 32, 34, 35, 38, 40, 42, 43, 44, 46, 48].includes(index);
+                  return (
+                    <span
+                      key={index}
+                      className={`rounded-sm ${filled ? 'bg-blue-950' : 'bg-blue-50'}`}
+                    />
+                  );
+                })}
+              </div>
+
+              <div className="mt-5 rounded-2xl bg-blue-50 p-4 text-center">
+                <p className="text-xs font-black uppercase tracking-[0.2em] text-blue-700">
+                  Voucher code
+                </p>
+                <p className="mt-1 text-xl font-black text-blue-950">{coffeeVoucher.code}</p>
+                <p className="mt-2 text-sm font-semibold text-blue-950/60">
+                  1 Fineprint Coffee Voucher
+                </p>
+              </div>
+
+              <div className="mt-5 grid gap-3">
+                <button
+                  type="button"
+                  onClick={() => window.print()}
+                  className="rounded-full bg-blue-700 px-5 py-3 text-sm font-black text-white transition hover:bg-blue-800"
+                >
+                  Download / Print Ticket
+                </button>
+                <button
+                  type="button"
+                  onClick={() => window.alert('Ticket saved to your Apple Wallet demo pass.')}
+                  className="rounded-full border border-blue-200 px-5 py-3 text-sm font-black text-blue-800 transition hover:bg-blue-50"
+                >
+                  Save ticket to iPhone
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setCoffeeVoucher(null)}
+                  className="text-sm font-black text-blue-700 hover:text-blue-900 hover:underline"
+                >
+                  Close
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       )}
