@@ -260,6 +260,7 @@ const HOW_IT_WORKS_STEPS = [
     copy: 'Browse trusted NGO events across animal care, ocean cleanup, food relief, and more.',
     mockup: ['Harbour Paws Rescue', 'Clean Oceans HK', 'Kind Kitchen HK'],
     icon: '🔎',
+    slideImage: '/how-it-works-find.png',
   },
   {
     title: 'Show up and get verified',
@@ -267,6 +268,7 @@ const HOW_IT_WORKS_STEPS = [
     copy: 'Join the event, volunteer your time, and let the NGO confirm your attendance.',
     mockup: ['Checked in', '3 hours served', 'Verified by NGO'],
     icon: '✅',
+    slideImage: '/how-it-works-verified.png',
   },
   {
     title: 'Earn Drops and redeem',
@@ -274,6 +276,7 @@ const HOW_IT_WORKS_STEPS = [
     copy: 'Every verified hour becomes 1 Drop you can spend on sponsor rewards.',
     mockup: ['+3 Drops', 'Fineprint coffee', 'Patagonia reward'],
     icon: '🎁',
+    slideImage: '/how-it-works-redeem.png',
   },
 ];
 
@@ -411,6 +414,7 @@ function LeaderboardTable({ title, subtitle, rows }) {
 
 export default function App() {
   const [ripples, setRipples] = useState([]);
+  const [explanationRipples, setExplanationRipples] = useState([]);
   const [activeStep, setActiveStep] = useState(0);
   const [expandedNgo, setExpandedNgo] = useState(null);
   const [volunteerProfile, setVolunteerProfile] = useState(null);
@@ -419,16 +423,14 @@ export default function App() {
   const [showProfileModal, setShowProfileModal] = useState(false);
   const [coffeeVoucher, setCoffeeVoucher] = useState(null);
   const lastRippleAt = useRef(0);
+  const lastExplanationRippleAt = useRef(0);
   const currentStep = HOW_IT_WORKS_STEPS[activeStep];
 
-  const handleHeroPointerMove = (event) => {
-    if (event.timeStamp - lastRippleAt.current < 120) return;
-    lastRippleAt.current = event.timeStamp;
-
+  const createPointerRipple = (event) => {
     const rect = event.currentTarget.getBoundingClientRect();
     const width = 90 + Math.round(Math.random() * 110);
     const height = width * (0.55 + Math.random() * 0.65);
-    const ripple = {
+    return {
       id: `${event.timeStamp}-${event.clientX}-${event.clientY}`,
       x: event.clientX - rect.left,
       y: event.clientY - rect.top,
@@ -441,12 +443,28 @@ export default function App() {
       rotation: Math.round(Math.random() * 180),
       duration: 2.2 + Math.random() * 0.8,
     };
+  };
 
+  const handleHeroPointerMove = (event) => {
+    if (event.timeStamp - lastRippleAt.current < 120) return;
+    lastRippleAt.current = event.timeStamp;
+    const ripple = createPointerRipple(event);
     setRipples((current) => [...current.slice(-10), ripple]);
+  };
+
+  const handleExplanationPointerMove = (event) => {
+    if (event.timeStamp - lastExplanationRippleAt.current < 120) return;
+    lastExplanationRippleAt.current = event.timeStamp;
+    const ripple = createPointerRipple(event);
+    setExplanationRipples((current) => [...current.slice(-10), ripple]);
   };
 
   const removeRipple = (id) => {
     setRipples((current) => current.filter((ripple) => ripple.id !== id));
+  };
+
+  const removeExplanationRipple = (id) => {
+    setExplanationRipples((current) => current.filter((ripple) => ripple.id !== id));
   };
 
   const goToPreviousStep = () => {
@@ -620,7 +638,29 @@ export default function App() {
               </p>
             </div>
 
-            <div className="mt-14 overflow-hidden rounded-[2rem] bg-gradient-to-br from-blue-700 via-blue-600 to-cyan-500 p-6 shadow-2xl shadow-blue-950/20 sm:p-10">
+            <div
+              className="relative mt-14 overflow-hidden rounded-[2rem] bg-gradient-to-br from-blue-900 via-blue-800 to-blue-700 p-6 shadow-2xl shadow-blue-950/20 sm:p-10"
+              onPointerMove={handleExplanationPointerMove}
+            >
+              <div className="pointer-events-none absolute inset-0">
+                {explanationRipples.map((ripple) => (
+                  <span
+                    key={ripple.id}
+                    className="cursor-ripple"
+                    onAnimationEnd={() => removeExplanationRipple(ripple.id)}
+                    style={{
+                      left: ripple.x,
+                      top: ripple.y,
+                      width: ripple.width,
+                      height: ripple.height,
+                      borderRadius: ripple.borderRadius,
+                      borderWidth: ripple.borderWidth,
+                      animationDuration: `${ripple.duration}s`,
+                      '--ripple-rotation': `${ripple.rotation}deg`,
+                    }}
+                  />
+                ))}
+              </div>
               <div className="mx-auto max-w-4xl text-center text-white">
                 <span className="inline-flex rounded-full bg-white px-4 py-2 text-sm font-black text-blue-800 shadow-sm">
                   How it works
@@ -647,16 +687,29 @@ export default function App() {
                         {currentStep.copy}
                       </p>
                     </div>
-                    <span className="hidden h-16 w-16 shrink-0 items-center justify-center rounded-3xl bg-white/15 text-4xl sm:flex">
-                      {currentStep.icon}
-                    </span>
+                    {!currentStep.slideImage && (
+                      <span className="hidden h-16 w-16 shrink-0 items-center justify-center rounded-3xl bg-white/15 text-4xl sm:flex">
+                        {currentStep.icon}
+                      </span>
+                    )}
                   </div>
 
                   <div className="relative mt-10 min-h-72">
-                    <div className="absolute left-0 top-4 flex h-24 w-24 items-center justify-center rounded-3xl bg-white/15 text-5xl">
-                      {currentStep.icon}
-                    </div>
-                    <div className="absolute left-14 top-20 w-[82%] rotate-[-4deg] rounded-3xl bg-white p-5 text-blue-950 shadow-2xl sm:left-28 sm:w-[70%]">
+                    {currentStep.slideImage ? (
+                      <div className="absolute -left-1 top-6 h-52 w-52 overflow-hidden rounded-3xl border border-white/20 bg-white/10 shadow-md">
+                        <img
+                          src={currentStep.slideImage}
+                          alt={`${currentStep.title} detail illustration`}
+                          className="h-full w-full object-cover"
+                          loading="lazy"
+                        />
+                      </div>
+                    ) : (
+                      <div className="absolute left-0 top-4 flex h-24 w-24 items-center justify-center rounded-3xl bg-white/15 text-5xl">
+                        {currentStep.icon}
+                      </div>
+                    )}
+                    <div className="absolute left-28 top-32 w-[72%] rotate-[-3deg] rounded-3xl bg-white p-4 text-blue-950 shadow-2xl sm:left-52 sm:top-24 sm:w-[54%] sm:p-5">
                       {currentStep.mockup.map((item, index) => (
                         <div
                           key={item}
@@ -671,8 +724,6 @@ export default function App() {
                         </div>
                       ))}
                     </div>
-                    <div className="absolute bottom-3 left-5 h-36 w-36 rounded-full border-2 border-white/45" />
-                    <div className="absolute bottom-8 right-8 h-24 w-36 rounded-[55%_45%_60%_40%] border-2 border-white/30" />
                   </div>
                 </article>
 
