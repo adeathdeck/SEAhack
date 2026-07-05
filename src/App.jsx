@@ -749,7 +749,13 @@ export default function App() {
                         <p className="mt-4 text-sm leading-relaxed text-blue-950/65">{ngo.details}</p>
 
                         <div className="mt-5 grid gap-3">
-                          {ngo.photos.map((photo, index) => {
+                          {ngo.photos
+                            .filter((photo) => {
+                              if (!ngo.coverPhoto) return true;
+                              const imagePhoto = typeof photo === 'object' && photo !== null ? photo : null;
+                              return imagePhoto?.src !== ngo.coverPhoto;
+                            })
+                            .map((photo, index) => {
                             const imagePhoto = typeof photo === 'object' && photo !== null ? photo : null;
 
                             if (imagePhoto?.src) {
