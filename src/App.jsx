@@ -22,7 +22,7 @@ const EVENTS = [
     points: 3,
     capacity: 18,
     limit: 30,
-    color: 'from-amber-400 to-orange-600',
+    color: 'from-blue-300 to-blue-600',
     icon: '🐾',
   },
   {
@@ -38,7 +38,7 @@ const EVENTS = [
     points: 3,
     capacity: 24,
     limit: 30,
-    color: 'from-cyan-400 to-blue-700',
+    color: 'from-blue-500 to-blue-800',
     icon: '🌊',
   },
   {
@@ -54,7 +54,7 @@ const EVENTS = [
     points: 4,
     capacity: 12,
     limit: 30,
-    color: 'from-emerald-400 to-teal-700',
+    color: 'from-sky-300 to-cyan-700',
     icon: '🍲',
   },
 ];
@@ -65,7 +65,7 @@ const NGOS = [
     category: 'Animal shelter',
     description:
       'A verified animal welfare organisation helping abandoned pets through shelter care, adoption support, feeding shifts, and dog walking volunteer programmes.',
-    color: 'from-amber-300 via-orange-400 to-rose-500',
+    color: 'from-blue-200 via-blue-400 to-blue-700',
     icon: '🐕',
   },
   {
@@ -73,7 +73,7 @@ const NGOS = [
     category: 'Ocean cleanup',
     description:
       'A coastal action group dedicated to removing marine waste from Hong Kong beaches, tracking debris data, and educating communities on ocean protection.',
-    color: 'from-cyan-300 via-blue-500 to-indigo-700',
+    color: 'from-cyan-200 via-blue-500 to-blue-800',
     icon: '🪸',
   },
   {
@@ -81,7 +81,7 @@ const NGOS = [
     category: 'Food kitchen & distributor',
     description:
       'A community kitchen preparing meals, rescuing surplus food, and distributing essential supplies to families, elderly residents, and people in need.',
-    color: 'from-lime-300 via-emerald-500 to-teal-700',
+    color: 'from-sky-200 via-cyan-500 to-blue-700',
     icon: '🥬',
   },
 ];
@@ -92,24 +92,24 @@ const VOUCHERS = [
     voucher: 'Coffee Voucher',
     cost: 2,
     description: 'Redeem one handcrafted coffee after a morning of volunteering.',
-    color: 'from-stone-100 to-amber-100',
-    border: 'border-stone-200',
+    color: 'from-white to-blue-50',
+    border: 'border-blue-100',
   },
   {
     sponsor: 'Patagonia HK',
     voucher: 'Collaboration T-Shirt',
     cost: 50,
     description: 'Limited The Ripple Effect x Patagonia HK volunteer tee.',
-    color: 'from-sky-50 to-blue-100',
-    border: 'border-sky-200',
+    color: 'from-blue-50 to-cyan-100',
+    border: 'border-blue-100',
   },
   {
     sponsor: 'Slowood',
     voucher: 'HK$50 Sustainable Shopping Voucher',
     cost: 25,
     description: 'Spend points on zero-waste home goods and pantry staples.',
-    color: 'from-emerald-50 to-teal-100',
-    border: 'border-emerald-200',
+    color: 'from-white to-sky-100',
+    border: 'border-blue-100',
   },
 ];
 
@@ -194,7 +194,7 @@ function RippleLogo() {
 
 function EventCard({ event }) {
   return (
-    <article className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
+    <article className="overflow-hidden rounded-3xl border border-blue-100 bg-white shadow-sm shadow-blue-950/5 transition hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-950/10">
       <div className={`flex h-44 items-end bg-gradient-to-br ${event.color} p-6 text-white`}>
         <div>
           <span className="text-5xl">{event.icon}</span>
@@ -202,8 +202,8 @@ function EventCard({ event }) {
         </div>
       </div>
       <div className="p-6">
-        <p className="text-xs font-bold uppercase tracking-widest text-cyan-700">{event.ngo}</p>
-        <h3 className="mt-2 text-xl font-black tracking-tight text-slate-900">{event.title}</h3>
+        <p className="text-xs font-bold uppercase tracking-widest text-blue-700">{event.ngo}</p>
+        <h3 className="mt-2 text-xl font-black tracking-tight text-blue-950">{event.title}</h3>
         <div className="mt-4 space-y-2 text-sm text-slate-600">
           <p>📅 {event.date}</p>
           <p>⏰ {event.time}</p>
@@ -214,7 +214,7 @@ function EventCard({ event }) {
             href={event.mapUrl}
             target="_blank"
             rel="noreferrer"
-            className="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-200"
+            className="rounded-full bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-800 transition hover:bg-blue-100"
           >
             🗺️ Google Map
           </a>
@@ -222,13 +222,13 @@ function EventCard({ event }) {
             href={event.whatsappUrl}
             target="_blank"
             rel="noreferrer"
-            className="rounded-full bg-emerald-100 px-3 py-1.5 text-xs font-semibold text-emerald-800 transition hover:bg-emerald-200"
+            className="rounded-full bg-cyan-50 px-3 py-1.5 text-xs font-semibold text-cyan-800 transition hover:bg-cyan-100"
           >
             WhatsApp Group
           </a>
         </div>
-        <div className="mt-6 flex items-center justify-between border-t border-slate-100 pt-5">
-          <span className="rounded-full bg-cyan-50 px-3 py-1 text-sm font-bold text-cyan-800">
+        <div className="mt-6 flex items-center justify-between border-t border-blue-100 pt-5">
+          <span className="rounded-full bg-blue-700 px-3 py-1 text-sm font-bold text-white">
             +{event.points} points
           </span>
           <span className="text-sm font-semibold text-slate-500">
@@ -242,27 +242,27 @@ function EventCard({ event }) {
 
 function LeaderboardTable({ title, subtitle, rows }) {
   return (
-    <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-      <h3 className="text-xl font-black text-slate-900">{title}</h3>
+    <div className="rounded-3xl border border-blue-100 bg-white p-6 shadow-sm shadow-blue-950/5">
+      <h3 className="text-xl font-black text-blue-950">{title}</h3>
       <p className="mt-1 text-sm text-slate-500">{subtitle}</p>
       <div className="mt-5 space-y-2">
         {rows.map(([name, points], index) => (
-          <div key={name} className="flex items-center gap-3 rounded-2xl bg-slate-50 p-3">
+          <div key={name} className="flex items-center gap-3 rounded-2xl bg-blue-50/70 p-3">
             <span
               className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-sm font-black ${
                 index === 0
-                  ? 'bg-amber-100 text-amber-800'
+                  ? 'bg-blue-700 text-white'
                   : index === 1
-                    ? 'bg-slate-200 text-slate-700'
+                    ? 'bg-blue-200 text-blue-900'
                     : index === 2
-                      ? 'bg-orange-100 text-orange-800'
-                      : 'bg-cyan-50 text-cyan-800'
+                      ? 'bg-cyan-100 text-cyan-900'
+                      : 'bg-white text-blue-800 ring-1 ring-blue-100'
               }`}
             >
               #{index + 1}
             </span>
             <span className="min-w-0 flex-1 font-semibold text-slate-800">{name}</span>
-            <span className="font-black text-cyan-700">{points.toLocaleString()} pts</span>
+          <span className="font-black text-blue-700">{points.toLocaleString()} pts</span>
           </div>
         ))}
       </div>
@@ -303,9 +303,9 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 font-sans text-slate-900 selection:bg-cyan-200">
-      <nav className="sticky top-0 z-50 border-b border-white/70 bg-white/90 backdrop-blur-xl">
-        <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-4 py-4 sm:px-6">
+    <div className="min-h-screen bg-blue-50 font-sans text-slate-900 selection:bg-cyan-200">
+      <nav className="sticky top-0 z-50 border-b border-blue-100 bg-white/90 backdrop-blur-xl">
+        <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-4 sm:px-6">
           <button
             type="button"
             onClick={() => scrollToSection('home')}
@@ -313,7 +313,7 @@ export default function App() {
           >
             <RippleLogo />
             <span className="text-lg font-black tracking-tight sm:text-xl">
-              The Ripple <span className="text-cyan-600">Effect</span>
+              The Ripple <span className="text-blue-700">Effect</span>
             </span>
           </button>
 
@@ -323,7 +323,7 @@ export default function App() {
                 key={id}
                 type="button"
                 onClick={() => scrollToSection(id)}
-                className="rounded-full px-4 py-2 text-sm font-semibold text-slate-600 transition hover:bg-slate-100 hover:text-slate-950"
+                className="rounded-full px-4 py-2 text-sm font-semibold text-blue-800/75 transition hover:bg-blue-50 hover:text-blue-950"
               >
                 {label}
               </button>
@@ -333,7 +333,7 @@ export default function App() {
           <button
             type="button"
             onClick={() => scrollToSection('events')}
-            className="rounded-full bg-slate-950 px-4 py-2 text-sm font-bold text-white transition hover:bg-cyan-800"
+            className="rounded-full bg-blue-700 px-4 py-2 text-sm font-bold text-white transition hover:bg-blue-800"
           >
             Find Events
           </button>
@@ -385,48 +385,48 @@ export default function App() {
       </header>
 
       <main>
-        <section id="explanation" className="scroll-mt-20 border-b border-slate-200 bg-white px-4 py-20 sm:px-6">
+        <section id="explanation" className="scroll-mt-20 border-b border-blue-100 bg-blue-50 px-4 py-20 sm:px-6">
           <div className="mx-auto max-w-7xl">
             <div className="mx-auto max-w-4xl text-center">
-              <p className="text-sm font-bold uppercase tracking-[0.25em] text-cyan-700">The Big Picture</p>
-              <h2 className="mt-4 text-4xl font-black tracking-tight text-slate-950 sm:text-5xl">
+              <p className="text-sm font-bold uppercase tracking-[0.25em] text-blue-700">The Big Picture</p>
+              <h2 className="mt-4 text-4xl font-black tracking-tight text-blue-950 sm:text-5xl">
                 Every massive wave starts with a single drop.
               </h2>
-              <p className="mx-auto mt-6 max-w-3xl text-xl font-semibold leading-relaxed text-slate-700">
+              <p className="mx-auto mt-6 max-w-3xl text-xl font-semibold leading-relaxed text-blue-900/80">
                 What if we could turn human kindness into a measurable, rewarding, and sustainable
                 global currency?
               </p>
             </div>
 
             <div className="mt-14 grid gap-7 lg:grid-cols-3">
-              <article className="rounded-3xl border border-slate-200 bg-slate-50 p-7">
-                <span className="rounded-full bg-rose-100 px-3 py-1 text-xs font-black uppercase tracking-widest text-rose-700">
+              <article className="rounded-3xl border border-blue-100 bg-white p-7 shadow-sm shadow-blue-950/5">
+                <span className="rounded-full bg-blue-100 px-3 py-1 text-xs font-black uppercase tracking-widest text-blue-800">
                   The Problem
                 </span>
-                <h3 className="mt-5 text-2xl font-black text-slate-950">Doing good is fragmented.</h3>
-                <div className="mt-5 space-y-4 text-sm leading-relaxed text-slate-600">
+                <h3 className="mt-5 text-2xl font-black text-blue-950">Doing good is fragmented.</h3>
+                <div className="mt-5 space-y-4 text-sm leading-relaxed text-blue-950/65">
                   <p>
-                    <strong className="text-slate-900">For volunteers:</strong> finding verified,
+                    <strong className="text-blue-950">For volunteers:</strong> finding verified,
                     legitimate NGOs is a chore, and their efforts often feel unseen.
                   </p>
                   <p>
-                    <strong className="text-slate-900">For NGOs:</strong> non-profits face volunteer
+                    <strong className="text-blue-950">For NGOs:</strong> non-profits face volunteer
                     churn, limited marketing budgets, and logistical transparency challenges.
                   </p>
                   <p>
-                    <strong className="text-slate-900">For sponsors:</strong> companies want ESG
+                    <strong className="text-blue-950">For sponsors:</strong> companies want ESG
                     impact and conscious consumers, but blind checks provide little transparency or
                     engagement.
                   </p>
                 </div>
               </article>
 
-              <article className="rounded-3xl border border-cyan-200 bg-cyan-50 p-7">
-                <span className="rounded-full bg-cyan-700 px-3 py-1 text-xs font-black uppercase tracking-widest text-white">
+              <article className="rounded-3xl border border-blue-200 bg-white p-7 shadow-sm shadow-blue-950/5">
+                <span className="rounded-full bg-blue-700 px-3 py-1 text-xs font-black uppercase tracking-widest text-white">
                   The Solution
                 </span>
-                <h3 className="mt-5 text-2xl font-black text-slate-950">The Ripple Effect.</h3>
-                <p className="mt-4 leading-relaxed text-slate-700">
+                <h3 className="mt-5 text-2xl font-black text-blue-950">The Ripple Effect.</h3>
+                <p className="mt-4 leading-relaxed text-blue-950/70">
                   A unified platform that gamifies social impact, connecting eager volunteers,
                   vetted NGOs, and purposeful brands into a self-sustaining ecosystem.
                 </p>
@@ -436,15 +436,15 @@ export default function App() {
                     ['Earn Drops', 'Every hour of verified service rewards the user with 1 Drop.'],
                     ['Redeem', 'Users spend Drops in a curated marketplace for partner rewards.'],
                   ].map(([title, body]) => (
-                    <div key={title} className="rounded-2xl bg-white p-4 shadow-sm">
-                      <p className="font-black text-cyan-800">{title}</p>
-                      <p className="mt-1 text-sm text-slate-600">{body}</p>
+                    <div key={title} className="rounded-2xl bg-blue-50 p-4">
+                      <p className="font-black text-blue-800">{title}</p>
+                      <p className="mt-1 text-sm text-blue-950/65">{body}</p>
                     </div>
                   ))}
                 </div>
               </article>
 
-              <article className="rounded-3xl border border-slate-200 bg-slate-950 p-7 text-white">
+              <article className="rounded-3xl border border-blue-700 bg-blue-800 p-7 text-white shadow-sm shadow-blue-950/15">
                 <span className="rounded-full bg-white/10 px-3 py-1 text-xs font-black uppercase tracking-widest text-cyan-100">
                   The Win-Win-Win
                 </span>
@@ -467,16 +467,16 @@ export default function App() {
           </div>
         </section>
 
-        <section id="events" className="scroll-mt-20 px-4 py-20 sm:px-6">
+        <section id="events" className="scroll-mt-20 bg-white px-4 py-20 sm:px-6">
           <div className="mx-auto max-w-7xl">
             <div className="mb-12 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
               <div>
-                <p className="text-sm font-bold uppercase tracking-[0.25em] text-cyan-700">Upcoming Events</p>
-                <h2 className="mt-3 text-4xl font-black tracking-tight text-slate-950">
+                <p className="text-sm font-bold uppercase tracking-[0.25em] text-blue-700">Upcoming Events</p>
+                <h2 className="mt-3 text-4xl font-black tracking-tight text-blue-950">
                   Join a cause and earn points
                 </h2>
               </div>
-              <p className="max-w-xl text-slate-500">
+              <p className="max-w-xl text-blue-950/60">
                 Each verified NGO event shows the date, time, location, map link, WhatsApp group, point
                 value, and capacity so users know exactly what they are joining.
               </p>
@@ -490,14 +490,14 @@ export default function App() {
           </div>
         </section>
 
-        <section id="ngos" className="scroll-mt-20 border-y border-slate-200 bg-white px-4 py-20 sm:px-6">
+        <section id="ngos" className="scroll-mt-20 border-y border-blue-100 bg-blue-50 px-4 py-20 sm:px-6">
           <div className="mx-auto max-w-7xl">
             <div className="mb-12 text-center">
-              <p className="text-sm font-bold uppercase tracking-[0.25em] text-cyan-700">Verified NGOs</p>
-              <h2 className="mt-3 text-4xl font-black tracking-tight text-slate-950">
+              <p className="text-sm font-bold uppercase tracking-[0.25em] text-blue-700">Verified NGOs</p>
+              <h2 className="mt-3 text-4xl font-black tracking-tight text-blue-950">
                 Organisations that issue Kindness Points
               </h2>
-              <p className="mx-auto mt-4 max-w-2xl text-slate-500">
+              <p className="mx-auto mt-4 max-w-2xl text-blue-950/60">
                 Only verified organisations can publish events and confirm attendance, protecting the
                 value of every Kindness Point earned.
               </p>
@@ -505,17 +505,17 @@ export default function App() {
 
             <div className="grid gap-7 lg:grid-cols-3">
               {NGOS.map((ngo) => (
-                <article key={ngo.name} className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+                <article key={ngo.name} className="overflow-hidden rounded-3xl border border-blue-100 bg-white shadow-sm shadow-blue-950/5">
                   <div className={`flex h-56 items-center justify-center bg-gradient-to-br ${ngo.color}`}>
                     <div className="flex h-32 w-32 items-center justify-center rounded-full bg-white/20 text-6xl backdrop-blur-sm">
                       {ngo.icon}
                     </div>
                   </div>
                   <div className="p-7">
-                    <p className="text-xs font-bold uppercase tracking-widest text-cyan-700">{ngo.category}</p>
-                    <h3 className="mt-2 text-2xl font-black text-slate-950">{ngo.name}</h3>
-                    <p className="mt-4 leading-relaxed text-slate-600">{ngo.description}</p>
-                    <span className="mt-6 inline-flex rounded-full bg-emerald-100 px-3 py-1 text-sm font-bold text-emerald-800">
+                    <p className="text-xs font-bold uppercase tracking-widest text-blue-700">{ngo.category}</p>
+                    <h3 className="mt-2 text-2xl font-black text-blue-950">{ngo.name}</h3>
+                    <p className="mt-4 leading-relaxed text-blue-950/65">{ngo.description}</p>
+                    <span className="mt-6 inline-flex rounded-full bg-blue-100 px-3 py-1 text-sm font-bold text-blue-800">
                       Verified to issue points
                     </span>
                   </div>
@@ -525,14 +525,14 @@ export default function App() {
           </div>
         </section>
 
-        <section id="marketplace" className="scroll-mt-20 px-4 py-20 sm:px-6">
+        <section id="marketplace" className="scroll-mt-20 bg-white px-4 py-20 sm:px-6">
           <div className="mx-auto max-w-7xl">
             <div className="mb-12 text-center">
-              <p className="text-sm font-bold uppercase tracking-[0.25em] text-cyan-700">Sponsor Marketplace</p>
-              <h2 className="mt-3 text-4xl font-black tracking-tight text-slate-950">
+              <p className="text-sm font-bold uppercase tracking-[0.25em] text-blue-700">Sponsor Marketplace</p>
+              <h2 className="mt-3 text-4xl font-black tracking-tight text-blue-950">
                 Spend hard-earned points on sponsor vouchers
               </h2>
-              <p className="mx-auto mt-4 max-w-2xl text-slate-500">
+              <p className="mx-auto mt-4 max-w-2xl text-blue-950/60">
                 Sponsors issue vouchers for products and services. Users redeem them with Kindness
                 Points earned through verified volunteering.
               </p>
@@ -542,16 +542,16 @@ export default function App() {
               {VOUCHERS.map((voucher) => (
                 <article
                   key={voucher.voucher}
-                  className={`rounded-3xl border ${voucher.border} bg-gradient-to-b ${voucher.color} p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-xl`}
+                  className={`rounded-3xl border ${voucher.border} bg-gradient-to-b ${voucher.color} p-7 shadow-sm shadow-blue-950/5 transition hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-950/10`}
                 >
-                  <p className="text-xs font-bold uppercase tracking-widest text-slate-500">{voucher.sponsor}</p>
-                  <h3 className="mt-3 text-2xl font-black text-slate-950">{voucher.voucher}</h3>
-                  <p className="mt-3 min-h-14 text-slate-600">{voucher.description}</p>
-                  <div className="mt-8 flex items-center justify-between border-t border-slate-900/10 pt-5">
-                    <span className="text-xl font-black text-cyan-800">{voucher.cost} pts</span>
+                  <p className="text-xs font-bold uppercase tracking-widest text-blue-700">{voucher.sponsor}</p>
+                  <h3 className="mt-3 text-2xl font-black text-blue-950">{voucher.voucher}</h3>
+                  <p className="mt-3 min-h-14 text-blue-950/65">{voucher.description}</p>
+                  <div className="mt-8 flex items-center justify-between border-t border-blue-100 pt-5">
+                    <span className="text-xl font-black text-blue-800">{voucher.cost} pts</span>
                     <button
                       type="button"
-                      className="rounded-full bg-white px-5 py-2 text-sm font-black text-slate-900 shadow-sm transition hover:bg-slate-950 hover:text-white"
+                      className="rounded-full bg-blue-700 px-5 py-2 text-sm font-black text-white shadow-sm transition hover:bg-blue-800"
                     >
                       Redeem
                     </button>
@@ -564,12 +564,12 @@ export default function App() {
 
         <section
           id="leaderboards"
-          className="scroll-mt-20 border-t border-slate-200 bg-gradient-to-b from-cyan-50/70 to-white px-4 py-20 sm:px-6"
+          className="scroll-mt-20 border-t border-blue-100 bg-gradient-to-b from-blue-50 to-white px-4 py-20 sm:px-6"
         >
           <div className="mx-auto max-w-7xl">
             <div className="mb-12 text-center">
-              <p className="text-sm font-bold uppercase tracking-[0.25em] text-cyan-700">Leaderboards</p>
-              <h2 className="mt-3 text-4xl font-black tracking-tight text-slate-950">
+              <p className="text-sm font-bold uppercase tracking-[0.25em] text-blue-700">Leaderboards</p>
+              <h2 className="mt-3 text-4xl font-black tracking-tight text-blue-950">
                 Celebrate members and sponsors making the biggest ripple
               </h2>
             </div>
@@ -595,7 +595,7 @@ export default function App() {
         </section>
       </main>
 
-      <footer className="border-t border-slate-200 bg-white px-4 py-8 text-center text-sm text-slate-500">
+      <footer className="border-t border-blue-100 bg-white px-4 py-8 text-center text-sm text-blue-950/55">
         © 2026 The Ripple Effect · Far-reaching effects from individual action.
       </footer>
     </div>
