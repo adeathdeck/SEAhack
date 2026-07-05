@@ -155,13 +155,15 @@ function scrollToSection(id) {
 
 function RippleLogo() {
   return (
-    <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-700 shadow-sm ring-1 ring-blue-500/30">
+    <div className="ripple-logo flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-700 shadow-sm ring-1 ring-blue-500/30">
       <svg viewBox="0 0 48 48" className="h-9 w-9" fill="none" aria-hidden="true">
         <path
+          className="ripple-logo-pebble"
           d="M24 24.7c2.9-.5 4.7-2 4.4-3.8-.3-1.7-2.6-2.7-5.2-2.2-2.9.5-4.7 2.1-4.3 3.8.3 1.7 2.5 2.7 5.1 2.2Z"
           fill="white"
         />
         <path
+          className="ripple-logo-ring ripple-logo-ring-1"
           d="M15.2 18.4c4.6-5.2 14.8-5.6 18.8-.8 3.3 4 1.8 9.2-3.1 11.8-5.5 2.9-14.7 1.6-18-3.1-1.8-2.6-1.1-5.4 2.3-7.9Z"
           stroke="white"
           strokeWidth="2.1"
@@ -169,6 +171,7 @@ function RippleLogo() {
           opacity="0.72"
         />
         <path
+          className="ripple-logo-ring ripple-logo-ring-2"
           d="M9.2 15.1C17.5 5.5 34.8 6.8 40 16.5c3.8 7.1-.9 15.5-10.8 18.2-9.8 2.6-20.8-1.4-23.1-8.7-1-3.4 0-7.1 3.1-10.9Z"
           stroke="white"
           strokeWidth="1.7"
@@ -176,6 +179,7 @@ function RippleLogo() {
           opacity="0.42"
         />
         <path
+          className="ripple-logo-ring ripple-logo-ring-3"
           d="M5.9 24.4c.5 9.3 11 16.4 23 14.5 10.9-1.7 17.8-10.1 14.1-18.3"
           stroke="white"
           strokeWidth="1.4"

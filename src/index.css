@@ -19,6 +19,34 @@
 }
 
 @layer components {
+  .ripple-logo {
+    overflow: hidden;
+  }
+
+  .ripple-logo-pebble {
+    transform-origin: center;
+    animation: ripple-logo-pebble 5s ease-in-out infinite;
+  }
+
+  .ripple-logo-ring {
+    transform-box: view-box;
+    transform-origin: center;
+    stroke-dasharray: 90;
+    stroke-dashoffset: 0;
+  }
+
+  .ripple-logo-ring-1 {
+    animation: ripple-logo-expand 4.8s ease-out infinite;
+  }
+
+  .ripple-logo-ring-2 {
+    animation: ripple-logo-expand 4.8s ease-out 1.2s infinite;
+  }
+
+  .ripple-logo-ring-3 {
+    animation: ripple-logo-expand-soft 4.8s ease-out 2.4s infinite;
+  }
+
   .cursor-ripple {
     position: absolute;
     display: block;
@@ -27,6 +55,57 @@
     pointer-events: none;
     transform: translate(-50%, -50%) rotate(var(--ripple-rotation)) scale(0.12);
     animation: cursor-ripple 2.4s ease-out forwards;
+  }
+}
+
+@keyframes ripple-logo-pebble {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate(0, -0.4px) scale(1.05);
+  }
+}
+
+@keyframes ripple-logo-expand {
+  0% {
+    opacity: 0;
+    stroke-dashoffset: 0;
+    transform: scale(0.24);
+  }
+
+  18% {
+    opacity: 0.8;
+  }
+
+  70% {
+    opacity: 0.35;
+  }
+
+  100% {
+    opacity: 0;
+    stroke-dashoffset: 18;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes ripple-logo-expand-soft {
+  0% {
+    opacity: 0;
+    stroke-dashoffset: 0;
+    transform: scale(0.2);
+  }
+
+  22% {
+    opacity: 0.42;
+  }
+
+  100% {
+    opacity: 0;
+    stroke-dashoffset: 24;
+    transform: scale(1.18);
   }
 }
 
