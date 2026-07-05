@@ -693,15 +693,8 @@ export default function App() {
               className="text-4xl font-black leading-tight tracking-tight sm:text-5xl lg:text-6xl"
               style={{ color: '#ffffff' }}
             >
-              “Just as ripples spread out when a single pebble is dropped into water, the actions of
-              individuals can have far-reaching effects.”
+              One Platform. Every NGO. Real Impact. Rewarded.
             </blockquote>
-            <p
-              className="mt-8 text-sm font-black uppercase tracking-[0.3em]"
-              style={{ color: '#dbeafe' }}
-            >
-              Dalai Lama
-            </p>
           </div>
         </div>
       </header>
@@ -712,11 +705,11 @@ export default function App() {
             <div className="mx-auto max-w-4xl text-center">
               <p className="text-sm font-bold uppercase tracking-[0.25em] text-blue-700">How It Works</p>
               <h2 className="mt-4 text-4xl font-black tracking-tight text-blue-950 sm:text-5xl">
-                One Platform. Every NGO. Real Impact, rewarded.
+                “Just as ripples spread out when a single pebble is dropped into water, the actions of
+                individuals can have far-reaching effects.”
               </h2>
-              <p className="mx-auto mt-5 max-w-2xl text-lg font-medium leading-relaxed text-blue-950/65">
-                People help verified NGOs, earn Drops for their time, and use those Drops for
-                rewards from sponsors who want to support real impact.
+              <p className="mx-auto mt-5 max-w-2xl text-lg font-black uppercase tracking-[0.22em] text-blue-700/80">
+                Dalai Lama
               </p>
             </div>
 
