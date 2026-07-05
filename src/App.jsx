@@ -4,6 +4,7 @@ const NAV_LINKS = [
   { label: 'Events', id: 'events' },
   { label: 'NGOs', id: 'ngos' },
   { label: 'Marketplace', id: 'marketplace' },
+  { label: 'Sponsors', id: 'sponsors' },
   { label: 'Leaderboards', id: 'leaderboards' },
 ];
 
@@ -215,6 +216,70 @@ const SPONSOR_LEADERS = [
   ['Lululemon HK', 410],
 ];
 
+const SPONSOR_BENEFITS = [
+  {
+    title: 'Free marketing',
+    copy: 'Get exposure to thousands of active volunteers discovering rewards every week.',
+    icon: '📣',
+    iconImage: '/sponsor-benefit-marketing.png',
+  },
+  {
+    title: 'Direct results',
+    copy: 'Track redemptions and repeat visits so you can measure real customer outcomes.',
+    icon: '📈',
+    iconImage: '/sponsor-benefit-results.png',
+  },
+  {
+    title: 'Community goodwill',
+    copy: 'Align your brand with trusted NGOs and visible impact across Hong Kong.',
+    icon: '🤝',
+    iconImage: '/sponsor-benefit-goodwill.png',
+  },
+  {
+    title: 'Done-for-you promotion',
+    copy: 'We provide ready-to-post social content, banners, and campaign photos featuring your logo so your sponsorship turns into visible brand growth fast.',
+    icon: '⚡',
+    iconImage: '/sponsor-benefit-content.png',
+  },
+];
+
+const SPONSOR_STEPS = [
+  {
+    title: 'Sign up',
+    copy: 'Quick business registration to join the sponsor network.',
+  },
+  {
+    title: 'Create offers',
+    copy: 'Upload vouchers, merchandise, or experiences volunteers can redeem.',
+  },
+  {
+    title: 'Go live',
+    copy: 'Your rewards appear in the marketplace for verified volunteers.',
+  },
+  {
+    title: 'Track and amplify',
+    copy: 'Monitor performance and use our marketing kit to share your impact.',
+  },
+];
+
+const LOCAL_SPONSORS = [
+  {
+    name: 'Neighborhood Cafe',
+    quote: 'Volunteer redemptions turned into weekday repeat customers within the first month.',
+    style: 'from-emerald-50 to-teal-100',
+  },
+  {
+    name: 'Harbour Fitness Studio',
+    quote: 'Our sponsor offer filled beginner classes and introduced us to a purpose-driven community.',
+    style: 'from-sky-50 to-blue-100',
+  },
+  {
+    name: 'Sai Kung Eco Shop',
+    quote: 'The partnership boosted in-store visits while strengthening our local sustainability mission.',
+    style: 'from-cyan-50 to-blue-100',
+  },
+];
+
 const VOLUNTEER_NAMES = [
   'Maya Chen',
   'Sam Wong',
@@ -422,6 +487,12 @@ export default function App() {
   const [showLoginModal, setShowLoginModal] = useState(false);
   const [showProfileModal, setShowProfileModal] = useState(false);
   const [coffeeVoucher, setCoffeeVoucher] = useState(null);
+  const [sponsorForm, setSponsorForm] = useState({
+    businessName: '',
+    contactPerson: '',
+    email: '',
+    rewardType: 'Voucher',
+  });
   const lastRippleAt = useRef(0);
   const lastExplanationRippleAt = useRef(0);
   const currentStep = HOW_IT_WORKS_STEPS[activeStep];
@@ -530,6 +601,17 @@ export default function App() {
     }
 
     setShowProfileModal(true);
+  };
+
+  const handleSponsorFormSubmit = (event) => {
+    event.preventDefault();
+    window.alert('Thanks! Our sponsor team will contact you shortly.');
+    setSponsorForm({
+      businessName: '',
+      contactPerson: '',
+      email: '',
+      rewardType: 'Voucher',
+    });
   };
 
   return (
@@ -932,6 +1014,241 @@ export default function App() {
                   </div>
                 </article>
               ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="sponsors" className="scroll-mt-20 border-t border-blue-100 bg-blue-50">
+          <div className="relative overflow-hidden border-b border-blue-200/70 bg-gradient-to-br from-blue-900 via-blue-800 to-blue-700 px-4 py-20 text-white sm:px-6">
+            <img
+              src="/kind-kitchen-1.png"
+              alt=""
+              className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-20"
+              loading="lazy"
+            />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-blue-950/85 via-blue-900/70 to-blue-800/65" />
+            <div className="relative mx-auto max-w-7xl">
+              <p className="text-sm font-black uppercase tracking-[0.22em] text-blue-100">Sponsor with purpose</p>
+              <h2 className="mt-4 max-w-4xl text-4xl font-black leading-tight tracking-tight sm:text-5xl">
+                Support Hong Kong&apos;s NGOs. Get Real Marketing &amp; Foot Traffic.
+              </h2>
+              <p className="mt-6 max-w-3xl text-lg font-medium text-blue-50/90">
+                Sponsor rewards for volunteers and watch your brand grow with purpose.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-4">
+                <button
+                  type="button"
+                  onClick={() => scrollToSection('sponsor-signup')}
+                  className="rounded-full bg-white px-6 py-3 text-sm font-black text-blue-800 transition hover:bg-blue-50"
+                >
+                  Become a Sponsor - It&apos;s Free
+                </button>
+                <button
+                  type="button"
+                  onClick={() => scrollToSection('sponsor-flow')}
+                  className="rounded-full border border-white/40 bg-white/10 px-6 py-3 text-sm font-black text-white transition hover:bg-white/20"
+                >
+                  See How It Works
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
+            <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+              {SPONSOR_BENEFITS.map((benefit) => (
+                <article
+                  key={benefit.title}
+                  className="rounded-3xl border border-blue-100 bg-white p-6 shadow-sm shadow-blue-950/5"
+                >
+                  {benefit.iconImage ? (
+                    <img
+                      src={benefit.iconImage}
+                      alt={`${benefit.title} icon`}
+                      className="h-16 w-16 rounded-2xl object-cover"
+                      loading="lazy"
+                    />
+                  ) : (
+                    <span className="text-3xl">{benefit.icon}</span>
+                  )}
+                  <h3 className="mt-4 text-xl font-black text-blue-950">{benefit.title}</h3>
+                  <p className="mt-3 leading-relaxed text-blue-950/65">{benefit.copy}</p>
+                </article>
+              ))}
+            </div>
+
+            <div id="sponsor-flow" className="mt-16 rounded-[2rem] border border-blue-100 bg-white p-6 shadow-sm shadow-blue-950/5 sm:p-10">
+              <div className="text-center">
+                <p className="text-sm font-black uppercase tracking-[0.22em] text-blue-700">How it works</p>
+                <h3 className="mt-3 text-3xl font-black tracking-tight text-blue-950 sm:text-4xl">
+                  Launch your sponsorship in four simple steps
+                </h3>
+              </div>
+              <div className="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+                {SPONSOR_STEPS.map((step, index) => (
+                  <article
+                    key={step.title}
+                    className="rounded-3xl border border-blue-100 bg-gradient-to-b from-white to-blue-50 p-5"
+                  >
+                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-blue-700 text-sm font-black text-white">
+                      {index + 1}
+                    </span>
+                    <h4 className="mt-4 text-xl font-black text-blue-950">{step.title}</h4>
+                    <p className="mt-2 text-sm leading-relaxed text-blue-950/65">{step.copy}</p>
+                  </article>
+                ))}
+              </div>
+            </div>
+
+            <div className="mt-16">
+              <article className="rounded-3xl border border-blue-100 bg-white p-7 shadow-sm shadow-blue-950/5">
+                <p className="text-xs font-black uppercase tracking-[0.2em] text-blue-700">Local business spotlight</p>
+                <h4 className="mt-3 text-2xl font-black text-blue-950">Perfect for cafes, gyms, and shops</h4>
+                <div className="mt-6 space-y-3">
+                  {LOCAL_SPONSORS.map((sponsor) => (
+                    <div
+                      key={sponsor.name}
+                      className="rounded-2xl border border-blue-700/40 bg-gradient-to-br from-blue-900 via-blue-800 to-blue-700 p-5 text-white shadow-md shadow-blue-950/20"
+                    >
+                      <p className="text-sm font-black uppercase tracking-widest text-blue-100">{sponsor.name}</p>
+                      <p className="mt-2 text-base font-semibold leading-relaxed text-blue-50">
+                        “{sponsor.quote}”
+                      </p>
+                    </div>
+                  ))}
+                </div>
+                <div className="mt-6 rounded-2xl border border-blue-700/40 bg-gradient-to-br from-blue-900 via-blue-800 to-blue-700 p-5 text-white shadow-md shadow-blue-950/20">
+                  <p className="text-sm font-black uppercase tracking-widest text-blue-100">Fineprint</p>
+                  <p className="mt-2 text-base font-semibold leading-relaxed text-blue-50">
+                    &ldquo;We got 87 new customers in the first month!&rdquo;
+                  </p>
+                </div>
+              </article>
+            </div>
+
+            <div className="mt-16 grid gap-7 lg:grid-cols-3">
+              <article className="rounded-3xl border border-blue-100 bg-white p-7 shadow-sm shadow-blue-950/5 lg:col-span-2">
+                <p className="text-xs font-black uppercase tracking-[0.2em] text-blue-700">Success stories</p>
+                <h4 className="mt-3 text-2xl font-black text-blue-950">Impact you can measure</h4>
+                <div className="mt-6 grid gap-4 sm:grid-cols-3">
+                  <div className="rounded-2xl bg-blue-50 p-5">
+                    <p className="text-sm font-black uppercase tracking-wider text-blue-700">Volunteers engaged</p>
+                    <p className="mt-2 text-3xl font-black text-blue-950">3,420</p>
+                  </div>
+                  <div className="rounded-2xl bg-blue-50 p-5">
+                    <p className="text-sm font-black uppercase tracking-wider text-blue-700">Rewards redeemed</p>
+                    <p className="mt-2 text-3xl font-black text-blue-950">8,960</p>
+                  </div>
+                  <div className="rounded-2xl bg-blue-50 p-5">
+                    <p className="text-sm font-black uppercase tracking-wider text-blue-700">Businesses partnered</p>
+                    <p className="mt-2 text-3xl font-black text-blue-950">126</p>
+                  </div>
+                </div>
+              </article>
+
+              <article className="rounded-3xl border border-blue-100 bg-white p-7 shadow-sm shadow-blue-950/5">
+                <p className="text-xs font-black uppercase tracking-[0.2em] text-blue-700">Partner logos</p>
+                <h4 className="mt-3 text-2xl font-black text-blue-950">Featured partner logos</h4>
+                <div className="mt-6 grid grid-cols-2 gap-3">
+                  <div className="flex h-24 items-center justify-center rounded-xl border border-blue-100 bg-blue-50 p-3">
+                    <img
+                      src="/sponsor-logo-fineprint.png"
+                      alt="Fineprint logo"
+                      className="max-h-full w-full object-contain mix-blend-multiply"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div className="flex h-24 items-center justify-center rounded-xl border border-blue-100 bg-blue-50 p-3">
+                    <img
+                      src="/sponsor-logo-patagonia.png"
+                      alt="Patagonia logo"
+                      className="max-h-full w-full object-contain mix-blend-multiply"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div className="flex h-24 items-center justify-center rounded-xl border border-blue-100 bg-blue-50 p-3">
+                    <img
+                      src="/sponsor-logo-just-climb.png"
+                      alt="Just ClimB logo"
+                      className="max-h-full w-full object-contain mix-blend-multiply"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div className="flex h-24 items-center justify-center rounded-xl border border-blue-100 bg-blue-50 p-3">
+                    <img
+                      src="/sponsor-logo-slowood.png"
+                      alt="Slowood logo"
+                      className="max-h-full w-full object-contain mix-blend-multiply"
+                      loading="lazy"
+                    />
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <div
+              id="sponsor-signup"
+              className="mt-16 rounded-[2rem] bg-gradient-to-br from-blue-800 via-blue-700 to-blue-600 p-7 text-white shadow-xl shadow-blue-950/15 sm:p-10"
+            >
+              <p className="text-sm font-black uppercase tracking-[0.22em] text-blue-100">Start sponsoring today</p>
+              <h4 className="mt-3 text-3xl font-black tracking-tight sm:text-4xl">
+                Become a sponsor with minimal friction
+              </h4>
+              <form onSubmit={handleSponsorFormSubmit} className="mt-8 grid gap-4 md:grid-cols-2">
+                <input
+                  type="text"
+                  required
+                  value={sponsorForm.businessName}
+                  onChange={(event) =>
+                    setSponsorForm((current) => ({ ...current, businessName: event.target.value }))
+                  }
+                  placeholder="Business Name"
+                  className="rounded-2xl border border-white/20 bg-white/10 px-4 py-3 text-sm font-semibold text-white placeholder:text-blue-100 outline-none transition focus:border-white/60 focus:bg-white/20"
+                />
+                <input
+                  type="text"
+                  required
+                  value={sponsorForm.contactPerson}
+                  onChange={(event) =>
+                    setSponsorForm((current) => ({ ...current, contactPerson: event.target.value }))
+                  }
+                  placeholder="Contact Person"
+                  className="rounded-2xl border border-white/20 bg-white/10 px-4 py-3 text-sm font-semibold text-white placeholder:text-blue-100 outline-none transition focus:border-white/60 focus:bg-white/20"
+                />
+                <input
+                  type="email"
+                  required
+                  value={sponsorForm.email}
+                  onChange={(event) =>
+                    setSponsorForm((current) => ({ ...current, email: event.target.value }))
+                  }
+                  placeholder="Email"
+                  className="rounded-2xl border border-white/20 bg-white/10 px-4 py-3 text-sm font-semibold text-white placeholder:text-blue-100 outline-none transition focus:border-white/60 focus:bg-white/20"
+                />
+                <select
+                  value={sponsorForm.rewardType}
+                  onChange={(event) =>
+                    setSponsorForm((current) => ({ ...current, rewardType: event.target.value }))
+                  }
+                  className="rounded-2xl border border-white/20 bg-white/10 px-4 py-3 text-sm font-semibold text-white outline-none transition focus:border-white/60 focus:bg-white/20"
+                >
+                  <option value="Voucher" className="text-blue-950">
+                    Voucher
+                  </option>
+                  <option value="Merchandise" className="text-blue-950">
+                    Merchandise
+                  </option>
+                  <option value="Experience" className="text-blue-950">
+                    Experience
+                  </option>
+                </select>
+                <button
+                  type="submit"
+                  className="md:col-span-2 rounded-full bg-white px-6 py-3 text-sm font-black text-blue-800 transition hover:bg-blue-50"
+                >
+                  Start Sponsoring Today
+                </button>
+              </form>
             </div>
           </div>
         </section>
