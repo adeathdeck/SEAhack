@@ -329,7 +329,7 @@ function EventCard({ event }) {
         <img
           src={event.bannerImage}
           alt={`${event.title} event banner`}
-          className="h-44 w-full object-cover"
+          className="h-44 w-full object-cover object-top"
           loading="lazy"
         />
       ) : (
