@@ -23,6 +23,7 @@ const EVENTS = [
     limit: 30,
     color: 'from-blue-300 to-blue-600',
     icon: '🐾',
+    bannerImage: '/event-banner-paws.png',
   },
   {
     id: 'ocean',
@@ -39,6 +40,7 @@ const EVENTS = [
     limit: 30,
     color: 'from-blue-500 to-blue-800',
     icon: '🌊',
+    bannerImage: '/event-banner-ocean.png',
   },
   {
     id: 'food',
@@ -55,6 +57,7 @@ const EVENTS = [
     limit: 30,
     color: 'from-sky-300 to-cyan-700',
     icon: '🍲',
+    bannerImage: '/event-banner-food.png',
   },
 ];
 
@@ -69,7 +72,25 @@ const NGOS = [
     impact: 'Rescued 240+ animals and hosted 68 adoption days across Sai Kung and Kowloon.',
     details:
       'Volunteers help with dog walking, kennel cleaning, feeding routines, enrichment play, adoption events, and social content that helps animals find homes.',
-    photos: ['Morning dog walk', 'Kennel care shift', 'Adoption day'],
+    coverPhoto: '/harbour-paws-1.png',
+    photos: [
+      {
+        src: '/harbour-paws-1.png',
+        alt: 'Volunteers caring for dogs at Harbour Paws adoption and rehoming centre',
+      },
+      {
+        src: '/harbour-paws-2.png',
+        alt: 'Adoption support area with volunteers, shelter care, and dog walking activities',
+      },
+      {
+        src: '/harbour-paws-3.png',
+        alt: 'Harbour Paws volunteers walking and socializing rescue dogs at the shelter',
+      },
+      {
+        src: '/harbour-paws-4.png',
+        alt: 'Volunteer-led rescue dog care and adoption support around kennel grounds',
+      },
+    ],
   },
   {
     name: 'Clean Oceans Hong Kong',
@@ -111,7 +132,25 @@ const NGOS = [
     impact: 'Prepared 32,000+ meals and redistributed surplus ingredients to vulnerable communities.',
     details:
       'Volunteers support meal prep, packing, delivery routes, pantry sorting, and friendly check-ins with elderly residents and families.',
-    photos: ['Meal prep station', 'Food distribution', 'Community pantry'],
+    coverPhoto: '/kind-kitchen-1.png',
+    photos: [
+      {
+        src: '/kind-kitchen-1.png',
+        alt: 'Kind Kitchen volunteers preparing rescued food and packing essential supplies',
+      },
+      {
+        src: '/kind-kitchen-2.png',
+        alt: 'Community volunteers organizing meal prep and food rescue distribution',
+      },
+      {
+        src: '/kind-kitchen-3.png',
+        alt: 'Food rescue sorting station with volunteers packing support boxes',
+      },
+      {
+        src: '/kind-kitchen-4.png',
+        alt: 'Kind Kitchen team handling meal pickup and pantry support operations',
+      },
+    ],
   },
 ];
 
@@ -286,12 +325,21 @@ function RippleLogo() {
 function EventCard({ event }) {
   return (
     <article className="overflow-hidden rounded-3xl border border-blue-100 bg-white shadow-sm shadow-blue-950/5 transition hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-950/10">
-      <div className={`flex h-44 items-end bg-gradient-to-br ${event.color} p-6 text-white`}>
-        <div>
-          <span className="text-5xl">{event.icon}</span>
-          <p className="mt-4 text-xs font-bold uppercase tracking-widest text-white/80">{event.type}</p>
+      {event.bannerImage ? (
+        <img
+          src={event.bannerImage}
+          alt={`${event.title} event banner`}
+          className="h-44 w-full object-cover"
+          loading="lazy"
+        />
+      ) : (
+        <div className={`flex h-44 items-end bg-gradient-to-br ${event.color} p-6 text-white`}>
+          <div>
+            <span className="text-5xl">{event.icon}</span>
+            <p className="mt-4 text-xs font-bold uppercase tracking-widest text-white/80">{event.type}</p>
+          </div>
         </div>
-      </div>
+      )}
       <div className="p-6">
         <p className="text-xs font-bold uppercase tracking-widest text-blue-700">{event.ngo}</p>
         <h3 className="mt-2 text-xl font-black tracking-tight text-blue-950">{event.title}</h3>
