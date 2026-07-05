@@ -159,6 +159,15 @@ const SPONSOR_LEADERS = [
   ['Lululemon HK', 410],
 ];
 
+const VOLUNTEER_NAMES = [
+  'Maya Chen',
+  'Sam Wong',
+  'Priya Shah',
+  'Alex Lau',
+  'Nicole Tang',
+  'Jason Ho',
+];
+
 const ECOSYSTEM_PARTICIPANTS = [
   {
     title: 'People who want to help',
@@ -339,6 +348,10 @@ export default function App() {
   const [ripples, setRipples] = useState([]);
   const [activeStep, setActiveStep] = useState(0);
   const [expandedNgo, setExpandedNgo] = useState(null);
+  const [volunteerProfile, setVolunteerProfile] = useState(null);
+  const [loginEmail, setLoginEmail] = useState('');
+  const [showLoginModal, setShowLoginModal] = useState(false);
+  const [showProfileModal, setShowProfileModal] = useState(false);
   const lastRippleAt = useRef(0);
   const currentStep = HOW_IT_WORKS_STEPS[activeStep];
 
@@ -378,6 +391,53 @@ export default function App() {
     setActiveStep((current) => (current + 1) % HOW_IT_WORKS_STEPS.length);
   };
 
+  const handleVolunteerLogin = (event) => {
+    event.preventDefault();
+    const randomName = VOLUNTEER_NAMES[Math.floor(Math.random() * VOLUNTEER_NAMES.length)];
+    const randomHours = 4 + Math.floor(Math.random() * 18);
+
+    setVolunteerProfile({
+      name: randomName,
+      email: loginEmail || 'volunteer@rippleeffect.hk',
+      hoursVolunteered: randomHours,
+      drops: 3,
+      purchases: [],
+    });
+    setShowLoginModal(false);
+    setLoginEmail('');
+  };
+
+  const handleLogout = () => {
+    setVolunteerProfile(null);
+    setShowProfileModal(false);
+  };
+
+  const handleRedeemVoucher = (voucher) => {
+    if (!volunteerProfile) {
+      setShowLoginModal(true);
+      return;
+    }
+
+    if (volunteerProfile.drops < voucher.cost) {
+      window.alert(`Not enough Drops yet. You need ${voucher.cost - volunteerProfile.drops} more Drops.`);
+      return;
+    }
+
+    setVolunteerProfile((profile) => ({
+      ...profile,
+      drops: profile.drops - voucher.cost,
+      purchases: [
+        {
+          item: voucher.voucher,
+          sponsor: voucher.sponsor,
+          cost: voucher.cost,
+        },
+        ...profile.purchases,
+      ],
+    }));
+    setShowProfileModal(true);
+  };
+
   return (
     <div className="min-h-screen bg-blue-50 font-sans text-slate-900 selection:bg-cyan-200">
       <nav className="sticky top-0 z-50 border-b border-blue-100 bg-white/90 backdrop-blur-xl">
@@ -406,13 +466,23 @@ export default function App() {
             ))}
           </div>
 
-          <button
-            type="button"
-            onClick={() => scrollToSection('events')}
-            className="rounded-full bg-blue-700 px-4 py-2 text-sm font-bold text-white transition hover:bg-blue-800"
-          >
-            Find Events
-          </button>
+          {volunteerProfile ? (
+            <button
+              type="button"
+              onClick={() => setShowProfileModal(true)}
+              className="rounded-full bg-blue-700 px-4 py-2 text-sm font-bold text-white transition hover:bg-blue-800"
+            >
+              Profile · {volunteerProfile.drops} Drops
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setShowLoginModal(true)}
+              className="rounded-full bg-blue-700 px-4 py-2 text-sm font-bold text-white transition hover:bg-blue-800"
+            >
+              Login / Signup
+            </button>
+          )}
         </div>
       </nav>
 
@@ -689,9 +759,10 @@ export default function App() {
                   <h3 className="mt-3 text-2xl font-black text-blue-950">{voucher.voucher}</h3>
                   <p className="mt-3 min-h-14 text-blue-950/65">{voucher.description}</p>
                   <div className="mt-8 flex items-center justify-between border-t border-blue-100 pt-5">
-                    <span className="text-xl font-black text-blue-800">{voucher.cost} pts</span>
+                    <span className="text-xl font-black text-blue-800">{voucher.cost} Drops</span>
                     <button
                       type="button"
+                      onClick={() => handleRedeemVoucher(voucher)}
                       className="rounded-full bg-blue-700 px-5 py-2 text-sm font-black text-white shadow-sm transition hover:bg-blue-800"
                     >
                       Redeem
@@ -735,6 +806,117 @@ export default function App() {
           </div>
         </section>
       </main>
+
+      {showLoginModal && (
+        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-blue-950/60 p-4 backdrop-blur-sm">
+          <div className="w-full max-w-md rounded-3xl border border-blue-100 bg-white p-7 shadow-2xl">
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <p className="text-sm font-bold uppercase tracking-[0.22em] text-blue-700">
+                  Volunteer account
+                </p>
+                <h2 className="mt-2 text-2xl font-black text-blue-950">Login / Signup</h2>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowLoginModal(false)}
+                className="text-sm font-black text-blue-700 hover:text-blue-900"
+              >
+                ✕
+              </button>
+            </div>
+            <p className="mt-4 text-sm leading-relaxed text-blue-950/65">
+              Create a demo volunteer profile and start with <strong>3 free Drops</strong> to try the
+              marketplace.
+            </p>
+            <form onSubmit={handleVolunteerLogin} className="mt-6 space-y-4">
+              <input
+                type="email"
+                value={loginEmail}
+                onChange={(event) => setLoginEmail(event.target.value)}
+                placeholder="you@email.com"
+                className="w-full rounded-2xl border border-blue-100 bg-blue-50 px-4 py-3 text-sm font-semibold text-blue-950 outline-none transition focus:border-blue-400 focus:bg-white"
+              />
+              <button
+                type="submit"
+                className="w-full rounded-full bg-blue-700 px-5 py-3 text-sm font-black text-white transition hover:bg-blue-800"
+              >
+                Continue with 3 free Drops
+              </button>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {showProfileModal && volunteerProfile && (
+        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-blue-950/60 p-4 backdrop-blur-sm">
+          <div className="w-full max-w-lg rounded-3xl border border-blue-100 bg-white p-7 shadow-2xl">
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <p className="text-sm font-bold uppercase tracking-[0.22em] text-blue-700">
+                  Volunteer profile
+                </p>
+                <h2 className="mt-2 text-3xl font-black text-blue-950">{volunteerProfile.name}</h2>
+                <p className="mt-1 text-sm text-blue-950/55">{volunteerProfile.email}</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowProfileModal(false)}
+                className="text-sm font-black text-blue-700 hover:text-blue-900"
+              >
+                ✕
+              </button>
+            </div>
+
+            <div className="mt-7 grid gap-3 sm:grid-cols-2">
+              <div className="rounded-2xl bg-blue-50 p-5">
+                <p className="text-xs font-black uppercase tracking-widest text-blue-700">
+                  Hours volunteered
+                </p>
+                <p className="mt-2 text-3xl font-black text-blue-950">
+                  {volunteerProfile.hoursVolunteered}
+                </p>
+              </div>
+              <div className="rounded-2xl bg-blue-700 p-5 text-white">
+                <p className="text-xs font-black uppercase tracking-widest text-blue-100">
+                  Current Drops
+                </p>
+                <p className="mt-2 text-3xl font-black">{volunteerProfile.drops}</p>
+              </div>
+            </div>
+
+            <div className="mt-7">
+              <p className="text-sm font-black uppercase tracking-[0.2em] text-blue-700">
+                Marketplace purchases
+              </p>
+              <div className="mt-3 space-y-2">
+                {volunteerProfile.purchases.length > 0 ? (
+                  volunteerProfile.purchases.map((purchase, index) => (
+                    <div key={`${purchase.item}-${index}`} className="rounded-2xl bg-blue-50 p-4">
+                      <p className="font-black text-blue-950">{purchase.item}</p>
+                      <p className="text-sm text-blue-950/60">
+                        {purchase.sponsor} · {purchase.cost} Drops
+                      </p>
+                    </div>
+                  ))
+                ) : (
+                  <p className="rounded-2xl bg-blue-50 p-4 text-sm font-semibold text-blue-950/60">
+                    No purchases yet. Redeem a marketplace voucher to see it here.
+                  </p>
+                )}
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={handleLogout}
+              className="mt-7 w-full rounded-full border border-blue-200 px-5 py-3 text-sm font-black text-blue-800 transition hover:bg-blue-50"
+            >
+              Logout
+            </button>
+          </div>
+        </div>
+      )}
 
       <footer className="border-t border-blue-100 bg-white px-4 py-8 text-center text-sm text-blue-950/55">
         © 2026 The Ripple Effect · Far-reaching effects from individual action.
