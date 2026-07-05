@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 
 const NAV_LINKS = [
+  { label: 'How It Works', id: 'explanation' },
   { label: 'Events', id: 'events' },
   { label: 'NGOs', id: 'ngos' },
   { label: 'Marketplace', id: 'marketplace' },
@@ -384,6 +385,88 @@ export default function App() {
       </header>
 
       <main>
+        <section id="explanation" className="scroll-mt-20 border-b border-slate-200 bg-white px-4 py-20 sm:px-6">
+          <div className="mx-auto max-w-7xl">
+            <div className="mx-auto max-w-4xl text-center">
+              <p className="text-sm font-bold uppercase tracking-[0.25em] text-cyan-700">The Big Picture</p>
+              <h2 className="mt-4 text-4xl font-black tracking-tight text-slate-950 sm:text-5xl">
+                Every massive wave starts with a single drop.
+              </h2>
+              <p className="mx-auto mt-6 max-w-3xl text-xl font-semibold leading-relaxed text-slate-700">
+                What if we could turn human kindness into a measurable, rewarding, and sustainable
+                global currency?
+              </p>
+            </div>
+
+            <div className="mt-14 grid gap-7 lg:grid-cols-3">
+              <article className="rounded-3xl border border-slate-200 bg-slate-50 p-7">
+                <span className="rounded-full bg-rose-100 px-3 py-1 text-xs font-black uppercase tracking-widest text-rose-700">
+                  The Problem
+                </span>
+                <h3 className="mt-5 text-2xl font-black text-slate-950">Doing good is fragmented.</h3>
+                <div className="mt-5 space-y-4 text-sm leading-relaxed text-slate-600">
+                  <p>
+                    <strong className="text-slate-900">For volunteers:</strong> finding verified,
+                    legitimate NGOs is a chore, and their efforts often feel unseen.
+                  </p>
+                  <p>
+                    <strong className="text-slate-900">For NGOs:</strong> non-profits face volunteer
+                    churn, limited marketing budgets, and logistical transparency challenges.
+                  </p>
+                  <p>
+                    <strong className="text-slate-900">For sponsors:</strong> companies want ESG
+                    impact and conscious consumers, but blind checks provide little transparency or
+                    engagement.
+                  </p>
+                </div>
+              </article>
+
+              <article className="rounded-3xl border border-cyan-200 bg-cyan-50 p-7">
+                <span className="rounded-full bg-cyan-700 px-3 py-1 text-xs font-black uppercase tracking-widest text-white">
+                  The Solution
+                </span>
+                <h3 className="mt-5 text-2xl font-black text-slate-950">The Ripple Effect.</h3>
+                <p className="mt-4 leading-relaxed text-slate-700">
+                  A unified platform that gamifies social impact, connecting eager volunteers,
+                  vetted NGOs, and purposeful brands into a self-sustaining ecosystem.
+                </p>
+                <div className="mt-6 space-y-3">
+                  {[
+                    ['Discover & Do', 'Users find verified local or global NGO events.'],
+                    ['Earn Drops', 'Every hour of verified service rewards the user with 1 Drop.'],
+                    ['Redeem', 'Users spend Drops in a curated marketplace for partner rewards.'],
+                  ].map(([title, body]) => (
+                    <div key={title} className="rounded-2xl bg-white p-4 shadow-sm">
+                      <p className="font-black text-cyan-800">{title}</p>
+                      <p className="mt-1 text-sm text-slate-600">{body}</p>
+                    </div>
+                  ))}
+                </div>
+              </article>
+
+              <article className="rounded-3xl border border-slate-200 bg-slate-950 p-7 text-white">
+                <span className="rounded-full bg-white/10 px-3 py-1 text-xs font-black uppercase tracking-widest text-cyan-100">
+                  The Win-Win-Win
+                </span>
+                <h3 className="mt-5 text-2xl font-black">Value for everyone.</h3>
+                <div className="mt-6 space-y-4">
+                  {[
+                    ['Volunteers', 'Give time, energy, and passion.', 'Get rewards, a verified impact resume, and community.'],
+                    ['NGOs', 'Give verified, structured events.', 'Get motivated volunteers and automated event management.'],
+                    ['Sponsors', 'Give funding and marketplace rewards.', 'Get transparent ESG metrics, loyalty, and conscious consumers.'],
+                  ].map(([audience, give, get]) => (
+                    <div key={audience} className="rounded-2xl border border-white/10 bg-white/5 p-4">
+                      <p className="font-black text-cyan-100">{audience}</p>
+                      <p className="mt-2 text-sm text-slate-300">{give}</p>
+                      <p className="mt-1 text-sm text-white">{get}</p>
+                    </div>
+                  ))}
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
         <section id="events" className="scroll-mt-20 px-4 py-20 sm:px-6">
           <div className="mx-auto max-w-7xl">
             <div className="mb-12 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
