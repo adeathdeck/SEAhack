@@ -1,3 +1,5 @@
+import { useRef, useState } from 'react';
+
 const NAV_LINKS = [
   { label: 'Events', id: 'events' },
   { label: 'NGOs', id: 'ngos' },
@@ -242,6 +244,29 @@ function LeaderboardTable({ title, subtitle, rows }) {
 }
 
 export default function App() {
+  const [ripples, setRipples] = useState([]);
+  const lastRippleAt = useRef(0);
+
+  const handleHeroPointerMove = (event) => {
+    if (event.timeStamp - lastRippleAt.current < 70) return;
+    lastRippleAt.current = event.timeStamp;
+
+    const rect = event.currentTarget.getBoundingClientRect();
+    const size = 90 + Math.round(Math.random() * 70);
+    const ripple = {
+      id: `${event.timeStamp}-${event.clientX}-${event.clientY}`,
+      x: event.clientX - rect.left,
+      y: event.clientY - rect.top,
+      size,
+    };
+
+    setRipples((current) => [...current.slice(-14), ripple]);
+  };
+
+  const removeRipple = (id) => {
+    setRipples((current) => current.filter((ripple) => ripple.id !== id));
+  };
+
   return (
     <div className="min-h-screen bg-slate-50 font-sans text-slate-900 selection:bg-cyan-200">
       <nav className="sticky top-0 z-50 border-b border-white/70 bg-white/90 backdrop-blur-xl">
@@ -280,8 +305,28 @@ export default function App() {
         </div>
       </nav>
 
-      <header id="home" style={{ backgroundColor: '#1d4ed8' }}>
-        <div className="mx-auto flex min-h-[680px] max-w-7xl items-center px-6 py-24">
+      <header
+        id="home"
+        className="relative overflow-hidden"
+        onPointerMove={handleHeroPointerMove}
+        style={{ backgroundColor: '#1d4ed8' }}
+      >
+        <div className="pointer-events-none absolute inset-0">
+          {ripples.map((ripple) => (
+            <span
+              key={ripple.id}
+              className="cursor-ripple"
+              onAnimationEnd={() => removeRipple(ripple.id)}
+              style={{
+                left: ripple.x,
+                top: ripple.y,
+                width: ripple.size,
+                height: ripple.size,
+              }}
+            />
+          ))}
+        </div>
+        <div className="relative mx-auto flex min-h-[680px] max-w-7xl items-center px-6 py-24">
           <div className="mx-auto max-w-5xl text-center">
             <blockquote
               className="text-4xl font-black leading-tight tracking-tight sm:text-5xl lg:text-6xl"
