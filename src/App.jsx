@@ -81,7 +81,25 @@ const NGOS = [
     impact: 'Removed 11,800 kg of waste from Hong Kong shorelines with verified community cleanups.',
     details:
       'Volunteers join beach sweeps, sort collected waste, record plastic data, and help educate first-time participants about ocean pollution.',
-    photos: ['Beach cleanup team', 'Waste sorting station', 'Ocean data log'],
+    coverPhoto: '/clean-ocean-1.png',
+    photos: [
+      {
+        src: '/clean-ocean-1.png',
+        alt: 'Volunteers removing marine waste from a floating collection zone',
+      },
+      {
+        src: '/clean-ocean-2.png',
+        alt: 'Large community shoreline cleanup with support boats and sorting teams',
+      },
+      {
+        src: '/clean-ocean-3.png',
+        alt: 'Volunteers gathering plastic and debris across a rocky beach',
+      },
+      {
+        src: '/clean-ocean-4.png',
+        alt: 'Evening coastal cleanup with collected waste loaded onto a support boat',
+      },
+    ],
   },
   {
     name: 'Kind Kitchen HK',
@@ -688,11 +706,20 @@ export default function App() {
                   key={ngo.name}
                   className="overflow-hidden rounded-3xl border border-blue-100 bg-white shadow-sm shadow-blue-950/5"
                 >
-                  <div className={`flex h-56 items-center justify-center bg-gradient-to-br ${ngo.color}`}>
-                    <div className="flex h-32 w-32 items-center justify-center rounded-full bg-white/20 text-6xl backdrop-blur-sm">
-                      {ngo.icon}
+                  {ngo.coverPhoto ? (
+                    <img
+                      src={ngo.coverPhoto}
+                      alt={`${ngo.name} cover`}
+                      className="h-56 w-full object-cover"
+                      loading="lazy"
+                    />
+                  ) : (
+                    <div className={`flex h-56 items-center justify-center bg-gradient-to-br ${ngo.color}`}>
+                      <div className="flex h-32 w-32 items-center justify-center rounded-full bg-white/20 text-6xl backdrop-blur-sm">
+                        {ngo.icon}
+                      </div>
                     </div>
-                  </div>
+                  )}
                   <div className="p-7">
                     <p className="text-xs font-bold uppercase tracking-widest text-blue-700">{ngo.category}</p>
                     <h3 className="mt-2 text-2xl font-black text-blue-950">{ngo.name}</h3>
@@ -722,20 +749,40 @@ export default function App() {
                         <p className="mt-4 text-sm leading-relaxed text-blue-950/65">{ngo.details}</p>
 
                         <div className="mt-5 grid gap-3">
-                          {ngo.photos.map((photo, index) => (
-                            <div
-                              key={photo}
-                              className={`flex min-h-24 items-end rounded-2xl bg-gradient-to-br ${ngo.color} p-4 text-white shadow-sm`}
-                            >
-                              <div>
-                                <span className="text-2xl">{ngo.icon}</span>
-                                <p className="mt-2 text-sm font-black">{photo}</p>
-                                <p className="text-xs font-medium text-white/75">
-                                  Placeholder photo {index + 1}
-                                </p>
+                          {ngo.photos.map((photo, index) => {
+                            const imagePhoto = typeof photo === 'object' && photo !== null ? photo : null;
+
+                            if (imagePhoto?.src) {
+                              return (
+                                <div
+                                  key={imagePhoto.src}
+                                  className="overflow-hidden rounded-2xl border border-blue-100 bg-blue-50 shadow-sm"
+                                >
+                                  <img
+                                    src={imagePhoto.src}
+                                    alt={imagePhoto.alt || `${ngo.name} photo ${index + 1}`}
+                                    className="h-48 w-full object-cover"
+                                    loading="lazy"
+                                  />
+                                </div>
+                              );
+                            }
+
+                            return (
+                              <div
+                                key={`${ngo.name}-placeholder-${index}`}
+                                className={`flex min-h-24 items-end rounded-2xl bg-gradient-to-br ${ngo.color} p-4 text-white shadow-sm`}
+                              >
+                                <div>
+                                  <span className="text-2xl">{ngo.icon}</span>
+                                  <p className="mt-2 text-sm font-black">{photo}</p>
+                                  <p className="text-xs font-medium text-white/75">
+                                    Placeholder photo {index + 1}
+                                  </p>
+                                </div>
                               </div>
-                            </div>
-                          ))}
+                            );
+                          })}
                         </div>
                       </div>
                     )}
