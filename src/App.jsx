@@ -67,6 +67,10 @@ const NGOS = [
       'A verified animal welfare organisation helping abandoned pets through shelter care, adoption support, feeding shifts, and dog walking volunteer programmes.',
     color: 'from-blue-200 via-blue-400 to-blue-700',
     icon: '🐕',
+    impact: 'Rescued 240+ animals and hosted 68 adoption days across Sai Kung and Kowloon.',
+    details:
+      'Volunteers help with dog walking, kennel cleaning, feeding routines, enrichment play, adoption events, and social content that helps animals find homes.',
+    photos: ['Morning dog walk', 'Kennel care shift', 'Adoption day'],
   },
   {
     name: 'Clean Oceans Hong Kong',
@@ -75,6 +79,10 @@ const NGOS = [
       'A coastal action group dedicated to removing marine waste from Hong Kong beaches, tracking debris data, and educating communities on ocean protection.',
     color: 'from-cyan-200 via-blue-500 to-blue-800',
     icon: '🪸',
+    impact: 'Removed 11,800 kg of waste from Hong Kong shorelines with verified community cleanups.',
+    details:
+      'Volunteers join beach sweeps, sort collected waste, record plastic data, and help educate first-time participants about ocean pollution.',
+    photos: ['Beach cleanup team', 'Waste sorting station', 'Ocean data log'],
   },
   {
     name: 'Kind Kitchen HK',
@@ -83,6 +91,10 @@ const NGOS = [
       'A community kitchen preparing meals, rescuing surplus food, and distributing essential supplies to families, elderly residents, and people in need.',
     color: 'from-sky-200 via-cyan-500 to-blue-700',
     icon: '🥬',
+    impact: 'Prepared 32,000+ meals and redistributed surplus ingredients to vulnerable communities.',
+    details:
+      'Volunteers support meal prep, packing, delivery routes, pantry sorting, and friendly check-ins with elderly residents and families.',
+    photos: ['Meal prep station', 'Food distribution', 'Community pantry'],
   },
 ];
 
@@ -326,6 +338,7 @@ function LeaderboardTable({ title, subtitle, rows }) {
 export default function App() {
   const [ripples, setRipples] = useState([]);
   const [activeStep, setActiveStep] = useState(0);
+  const [expandedNgo, setExpandedNgo] = useState(null);
   const lastRippleAt = useRef(0);
   const currentStep = HOW_IT_WORKS_STEPS[activeStep];
 
@@ -591,7 +604,10 @@ export default function App() {
 
             <div className="grid gap-7 lg:grid-cols-3">
               {NGOS.map((ngo) => (
-                <article key={ngo.name} className="overflow-hidden rounded-3xl border border-blue-100 bg-white shadow-sm shadow-blue-950/5">
+                <article
+                  key={ngo.name}
+                  className="overflow-hidden rounded-3xl border border-blue-100 bg-white shadow-sm shadow-blue-950/5"
+                >
                   <div className={`flex h-56 items-center justify-center bg-gradient-to-br ${ngo.color}`}>
                     <div className="flex h-32 w-32 items-center justify-center rounded-full bg-white/20 text-6xl backdrop-blur-sm">
                       {ngo.icon}
@@ -604,6 +620,45 @@ export default function App() {
                     <span className="mt-6 inline-flex rounded-full bg-blue-100 px-3 py-1 text-sm font-bold text-blue-800">
                       Verified to issue points
                     </span>
+                    <div className="mt-5 flex justify-end">
+                      <button
+                        type="button"
+                        onClick={() => setExpandedNgo((current) => (current === ngo.name ? null : ngo.name))}
+                        className="text-sm font-black text-blue-700 transition hover:text-blue-900 hover:underline"
+                        aria-expanded={expandedNgo === ngo.name}
+                      >
+                        {expandedNgo === ngo.name ? 'Show less ↑' : 'Learn more →'}
+                      </button>
+                    </div>
+
+                    {expandedNgo === ngo.name && (
+                      <div className="mt-6 border-t border-blue-100 pt-6">
+                        <p className="text-sm font-black uppercase tracking-[0.2em] text-blue-700">
+                          Impact
+                        </p>
+                        <p className="mt-2 text-sm font-semibold leading-relaxed text-blue-950/75">
+                          {ngo.impact}
+                        </p>
+                        <p className="mt-4 text-sm leading-relaxed text-blue-950/65">{ngo.details}</p>
+
+                        <div className="mt-5 grid gap-3">
+                          {ngo.photos.map((photo, index) => (
+                            <div
+                              key={photo}
+                              className={`flex min-h-24 items-end rounded-2xl bg-gradient-to-br ${ngo.color} p-4 text-white shadow-sm`}
+                            >
+                              <div>
+                                <span className="text-2xl">{ngo.icon}</span>
+                                <p className="mt-2 text-sm font-black">{photo}</p>
+                                <p className="text-xs font-medium text-white/75">
+                                  Placeholder photo {index + 1}
+                                </p>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
                   </div>
                 </article>
               ))}
