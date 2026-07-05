@@ -1,279 +1,437 @@
-import { useState } from 'react'
+const NAV_LINKS = [
+  { label: 'Events', id: 'events' },
+  { label: 'NGOs', id: 'ngos' },
+  { label: 'Marketplace', id: 'marketplace' },
+  { label: 'Leaderboards', id: 'leaderboards' },
+];
 
-const PRIZES = [
+const EVENTS = [
   {
-    id: 'arabica',
-    brand: '%Arabica HK',
-    title: '1 Espresso Voucher',
+    id: 'paws',
+    title: 'Kennel Care & Dog Walking Morning',
+    ngo: 'Harbour Paws Rescue',
+    type: 'Animal shelter',
+    date: 'Sat, 19 July 2026',
+    time: '9:00 AM - 12:00 PM',
+    location: 'Sai Kung Animal Shelter',
+    mapUrl: 'https://www.google.com/maps/search/?api=1&query=Sai+Kung+Hong+Kong',
+    whatsappUrl: 'https://wa.me/85200000000',
+    points: 3,
+    capacity: 18,
+    limit: 30,
+    color: 'from-amber-400 to-orange-600',
+    icon: '🐾',
+  },
+  {
+    id: 'ocean',
+    title: 'Big Wave Bay Ocean Cleanup',
+    ngo: 'Clean Oceans Hong Kong',
+    type: 'Beach cleanup',
+    date: 'Sun, 20 July 2026',
+    time: '8:30 AM - 11:30 AM',
+    location: 'Big Wave Bay Beach',
+    mapUrl: 'https://www.google.com/maps/search/?api=1&query=Big+Wave+Bay+Beach+Hong+Kong',
+    whatsappUrl: 'https://wa.me/85200000000',
+    points: 3,
+    capacity: 24,
+    limit: 30,
+    color: 'from-cyan-400 to-blue-700',
+    icon: '🌊',
+  },
+  {
+    id: 'food',
+    title: 'Community Meal Prep & Distribution',
+    ngo: 'Kind Kitchen HK',
+    type: 'Food kitchen',
+    date: 'Sat, 26 July 2026',
+    time: '10:00 AM - 2:00 PM',
+    location: 'Sham Shui Po Community Kitchen',
+    mapUrl: 'https://www.google.com/maps/search/?api=1&query=Sham+Shui+Po+Hong+Kong',
+    whatsappUrl: 'https://wa.me/85200000000',
+    points: 4,
+    capacity: 12,
+    limit: 30,
+    color: 'from-emerald-400 to-teal-700',
+    icon: '🍲',
+  },
+];
+
+const NGOS = [
+  {
+    name: 'Harbour Paws Rescue',
+    category: 'Animal shelter',
+    description:
+      'A verified animal welfare organisation helping abandoned pets through shelter care, adoption support, feeding shifts, and dog walking volunteer programmes.',
+    color: 'from-amber-300 via-orange-400 to-rose-500',
+    icon: '🐕',
+  },
+  {
+    name: 'Clean Oceans Hong Kong',
+    category: 'Ocean cleanup',
+    description:
+      'A coastal action group dedicated to removing marine waste from Hong Kong beaches, tracking debris data, and educating communities on ocean protection.',
+    color: 'from-cyan-300 via-blue-500 to-indigo-700',
+    icon: '🪸',
+  },
+  {
+    name: 'Kind Kitchen HK',
+    category: 'Food kitchen & distributor',
+    description:
+      'A community kitchen preparing meals, rescuing surplus food, and distributing essential supplies to families, elderly residents, and people in need.',
+    color: 'from-lime-300 via-emerald-500 to-teal-700',
+    icon: '🥬',
+  },
+];
+
+const VOUCHERS = [
+  {
+    sponsor: 'Fineprint',
+    voucher: 'Coffee Voucher',
     cost: 2,
-    accent: 'from-amber-500 to-orange-600',
-    emoji: '☕',
+    description: 'Redeem one handcrafted coffee after a morning of volunteering.',
+    color: 'from-stone-100 to-amber-100',
+    border: 'border-stone-200',
   },
   {
-    id: 'fineprint',
-    brand: 'Fineprint',
-    title: 'Sourdough & Coffee Combo',
-    cost: 3,
-    accent: 'from-stone-600 to-stone-800',
-    emoji: '🥖',
+    sponsor: 'Patagonia HK',
+    voucher: 'Collaboration T-Shirt',
+    cost: 50,
+    description: 'Limited The Ripple Effect x Patagonia HK volunteer tee.',
+    color: 'from-sky-50 to-blue-100',
+    border: 'border-sky-200',
   },
   {
-    id: 'slowood',
-    brand: 'Slowood',
-    title: 'HK$50 Shopping Voucher',
-    cost: 5,
-    accent: 'from-emerald-500 to-teal-700',
-    emoji: '🌿',
+    sponsor: 'Slowood',
+    voucher: 'HK$50 Sustainable Shopping Voucher',
+    cost: 25,
+    description: 'Spend points on zero-waste home goods and pantry staples.',
+    color: 'from-emerald-50 to-teal-100',
+    border: 'border-emerald-200',
   },
-]
+];
 
-const STEPS = [
-  {
-    step: 1,
-    title: 'Clean beaches with certified HK NGOs',
-    description: 'Join organised shoreline cleanups across Hong Kong with trusted environmental partners.',
-    icon: '🏖️',
-  },
-  {
-    step: 2,
-    title: 'Earn 1 point per hour',
-    description: 'Every hour you volunteer is logged and credited to your EcoPoints balance.',
-    icon: '⏱️',
-  },
-  {
-    step: 3,
-    title: 'Exchange points for local goods',
-    description: 'Redeem vouchers from beloved Hong Kong cafés, bakeries, and sustainable shops.',
-    icon: '🎁',
-  },
-]
+const ALL_TIME_MEMBERS = [
+  ['Maya Chen', 428],
+  ['Jason Wong', 392],
+  ['Priya Shah', 351],
+  ['Alex Lau', 330],
+  ['Sofia Leung', 298],
+  ['Marcus Ng', 276],
+  ['Ella Ho', 241],
+  ['Ryan Chan', 220],
+  ['Aisha Malik', 205],
+  ['Tommy Yip', 188],
+];
 
-const DUMMY_EMAIL = 'volunteer@ecotime.hk'
+const MONTHLY_MEMBERS = [
+  ['Nicole Tang', 64],
+  ['Sam Hui', 58],
+  ['Mei Lin', 53],
+  ['Daniel Yu', 49],
+  ['Hannah Lee', 45],
+  ['Arjun Patel', 42],
+  ['Chloe Mak', 39],
+  ['Ben Cheung', 36],
+  ['Grace Lam', 34],
+  ['Owen Tsang', 31],
+];
+
+const SPONSOR_LEADERS = [
+  ['Fineprint', 1240],
+  ['Patagonia HK', 890],
+  ['Slowood', 760],
+  ['Plant Sifu', 520],
+  ['Lululemon HK', 410],
+];
+
+function scrollToSection(id) {
+  const element = document.getElementById(id);
+  if (!element) return;
+  const top = element.getBoundingClientRect().top + window.scrollY - 72;
+  window.scrollTo({ top, behavior: 'smooth' });
+}
+
+function RippleLogo() {
+  return (
+    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-cyan-300 to-blue-700 shadow-sm">
+      <svg viewBox="0 0 24 24" className="h-6 w-6 text-white" fill="none" aria-hidden="true">
+        <circle cx="12" cy="12" r="2" fill="currentColor" />
+        <circle cx="12" cy="12" r="6" stroke="currentColor" strokeWidth="1.5" opacity="0.75" />
+        <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="1.5" opacity="0.45" />
+      </svg>
+    </div>
+  );
+}
+
+function EventCard({ event }) {
+  return (
+    <article className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
+      <div className={`flex h-44 items-end bg-gradient-to-br ${event.color} p-6 text-white`}>
+        <div>
+          <span className="text-5xl">{event.icon}</span>
+          <p className="mt-4 text-xs font-bold uppercase tracking-widest text-white/80">{event.type}</p>
+        </div>
+      </div>
+      <div className="p-6">
+        <p className="text-xs font-bold uppercase tracking-widest text-cyan-700">{event.ngo}</p>
+        <h3 className="mt-2 text-xl font-black tracking-tight text-slate-900">{event.title}</h3>
+        <div className="mt-4 space-y-2 text-sm text-slate-600">
+          <p>📅 {event.date}</p>
+          <p>⏰ {event.time}</p>
+          <p>📍 {event.location}</p>
+        </div>
+        <div className="mt-5 flex flex-wrap gap-2">
+          <a
+            href={event.mapUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-200"
+          >
+            🗺️ Google Map
+          </a>
+          <a
+            href={event.whatsappUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="rounded-full bg-emerald-100 px-3 py-1.5 text-xs font-semibold text-emerald-800 transition hover:bg-emerald-200"
+          >
+            WhatsApp Group
+          </a>
+        </div>
+        <div className="mt-6 flex items-center justify-between border-t border-slate-100 pt-5">
+          <span className="rounded-full bg-cyan-50 px-3 py-1 text-sm font-bold text-cyan-800">
+            +{event.points} points
+          </span>
+          <span className="text-sm font-semibold text-slate-500">
+            {event.capacity}/{event.limit} capacity
+          </span>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function LeaderboardTable({ title, subtitle, rows }) {
+  return (
+    <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+      <h3 className="text-xl font-black text-slate-900">{title}</h3>
+      <p className="mt-1 text-sm text-slate-500">{subtitle}</p>
+      <div className="mt-5 space-y-2">
+        {rows.map(([name, points], index) => (
+          <div key={name} className="flex items-center gap-3 rounded-2xl bg-slate-50 p-3">
+            <span
+              className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-sm font-black ${
+                index === 0
+                  ? 'bg-amber-100 text-amber-800'
+                  : index === 1
+                    ? 'bg-slate-200 text-slate-700'
+                    : index === 2
+                      ? 'bg-orange-100 text-orange-800'
+                      : 'bg-cyan-50 text-cyan-800'
+              }`}
+            >
+              #{index + 1}
+            </span>
+            <span className="min-w-0 flex-1 font-semibold text-slate-800">{name}</span>
+            <span className="font-black text-cyan-700">{points.toLocaleString()} pts</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 export default function App() {
-  const [email, setEmail] = useState(null)
-  const [points, setPoints] = useState(3)
-  const [successMessage, setSuccessMessage] = useState(null)
-
-  const isLoggedIn = email !== null
-
-  function handleLogin() {
-    setEmail(DUMMY_EMAIL)
-    setPoints(3)
-    setSuccessMessage(null)
-  }
-
-  function handleLogout() {
-    setEmail(null)
-    setSuccessMessage(null)
-  }
-
-  function handleJoinWave() {
-    if (!isLoggedIn) {
-      handleLogin()
-    }
-  }
-
-  function handleRedeem(cost) {
-    if (!isLoggedIn) {
-      alert('Please log in first!')
-      return
-    }
-    if (points < cost) {
-      alert('Not enough EcoPoints!')
-      return
-    }
-    setPoints((prev) => prev - cost)
-    setSuccessMessage('🎉 Voucher code sent to your email!')
-  }
-
   return (
-    <div className="min-h-screen w-full bg-slate-50 text-slate-900 text-left">
-      {/* Sticky Nav */}
-      <nav className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
-          <span className="text-xl font-bold tracking-tight text-teal-800 sm:text-2xl">
-            EcoTime HK
-          </span>
+    <div className="min-h-screen bg-slate-50 font-sans text-slate-900 selection:bg-cyan-200">
+      <nav className="sticky top-0 z-50 border-b border-white/70 bg-white/90 backdrop-blur-xl">
+        <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-4 py-4 sm:px-6">
+          <button
+            type="button"
+            onClick={() => scrollToSection('home')}
+            className="flex items-center gap-3 transition hover:opacity-80"
+          >
+            <RippleLogo />
+            <span className="text-lg font-black tracking-tight sm:text-xl">
+              The Ripple <span className="text-cyan-600">Effect</span>
+            </span>
+          </button>
 
-          <div className="flex items-center gap-3 sm:gap-4">
-            {isLoggedIn ? (
-              <>
-                <span className="hidden text-sm text-slate-600 sm:inline">{email}</span>
-                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-3 py-1 text-sm font-semibold text-emerald-800">
-                  🏆 {points} EcoPoints
-                </span>
-                <button
-                  type="button"
-                  onClick={handleLogout}
-                  className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-100"
-                >
-                  Logout
-                </button>
-              </>
-            ) : (
+          <div className="hidden items-center gap-1 md:flex">
+            {NAV_LINKS.map(({ label, id }) => (
               <button
+                key={id}
                 type="button"
-                onClick={handleLogin}
-                className="rounded-lg bg-teal-700 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-teal-800"
+                onClick={() => scrollToSection(id)}
+                className="rounded-full px-4 py-2 text-sm font-semibold text-slate-600 transition hover:bg-slate-100 hover:text-slate-950"
               >
-                Login
+                {label}
               </button>
-            )}
+            ))}
           </div>
+
+          <button
+            type="button"
+            onClick={() => scrollToSection('events')}
+            className="rounded-full bg-slate-950 px-4 py-2 text-sm font-bold text-white transition hover:bg-cyan-800"
+          >
+            Find Events
+          </button>
         </div>
       </nav>
 
-      {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-blue-950 via-cyan-900 to-teal-800 px-4 py-20 sm:px-6 sm:py-28">
-        <div className="pointer-events-none absolute inset-0 opacity-30">
-          <div className="absolute -left-20 top-10 h-64 w-64 rounded-full bg-cyan-400 blur-3xl" />
-          <div className="absolute bottom-0 right-0 h-72 w-72 rounded-full bg-blue-600 blur-3xl" />
-        </div>
-
-        <div className="relative mx-auto max-w-4xl text-center">
-          <p className="mb-4 text-sm font-medium uppercase tracking-widest text-cyan-200/90">
-            Hong Kong Beach Cleanup Timebank
-          </p>
-          <h1 className="mb-6 text-4xl font-extrabold leading-tight text-white sm:text-5xl md:text-6xl">
-            1,245 kg of Ocean Trash Collected from HK Beaches
-          </h1>
-          <p className="mx-auto mb-10 max-w-2xl text-lg text-cyan-100/90">
-            Turn your volunteer hours into rewards from local businesses. Every cleanup counts toward a cleaner harbour.
-          </p>
-          <button
-            type="button"
-            onClick={handleJoinWave}
-            className="inline-flex items-center gap-2 rounded-full bg-white px-8 py-4 text-lg font-bold text-teal-900 shadow-xl transition hover:scale-105 hover:bg-cyan-50"
-          >
-            Join the Wave
-            <span aria-hidden="true">→</span>
-          </button>
-        </div>
-      </section>
-
-      {/* About Section */}
-      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
-        <div className="mb-12 text-center">
-          <h2 className="text-3xl font-bold text-slate-900 sm:text-4xl">How It Works</h2>
-          <p className="mt-3 text-slate-600">Three simple steps from shoreline to rewards.</p>
-        </div>
-
-        <div className="grid gap-8 md:grid-cols-3">
-          {STEPS.map(({ step, title, description, icon }) => (
-            <div
-              key={step}
-              className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm transition hover:shadow-md"
+      <header id="home" style={{ backgroundColor: '#1d4ed8' }}>
+        <div className="mx-auto flex min-h-[680px] max-w-7xl items-center px-6 py-24">
+          <div className="mx-auto max-w-5xl text-center">
+            <blockquote
+              className="text-4xl font-black leading-tight tracking-tight sm:text-5xl lg:text-6xl"
+              style={{ color: '#ffffff' }}
             >
-              <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-xl bg-teal-50 text-2xl">
-                {icon}
-              </div>
-              <span className="text-xs font-bold uppercase tracking-wider text-teal-700">
-                Step {step}
-              </span>
-              <h3 className="mt-2 text-xl font-semibold text-slate-900">{title}</h3>
-              <p className="mt-3 text-slate-600 leading-relaxed">{description}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Marketplace */}
-      <section className="border-t border-slate-200 bg-white px-4 py-16 sm:px-6 sm:py-20">
-        <div className="mx-auto max-w-6xl">
-          <div className="mb-10 text-center">
-            <h2 className="text-3xl font-bold text-slate-900 sm:text-4xl">EcoPoints Marketplace</h2>
-            <p className="mt-3 text-slate-600">
-              Redeem your volunteer hours for premium local experiences.
+              “Just as ripples spread out when a single pebble is dropped into water, the actions of
+              individuals can have far-reaching effects.”
+            </blockquote>
+            <p
+              className="mt-8 text-sm font-black uppercase tracking-[0.3em]"
+              style={{ color: '#dbeafe' }}
+            >
+              Dalai Lama
             </p>
           </div>
+        </div>
+      </header>
 
-          {successMessage && (
-            <div
-              role="status"
-              className="mb-8 flex items-center justify-center gap-2 rounded-xl border border-emerald-300 bg-emerald-50 px-6 py-4 text-center text-lg font-semibold text-emerald-800 shadow-sm"
-            >
-              {successMessage}
+      <main>
+        <section id="events" className="scroll-mt-20 px-4 py-20 sm:px-6">
+          <div className="mx-auto max-w-7xl">
+            <div className="mb-12 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+              <div>
+                <p className="text-sm font-bold uppercase tracking-[0.25em] text-cyan-700">Upcoming Events</p>
+                <h2 className="mt-3 text-4xl font-black tracking-tight text-slate-950">
+                  Join a cause and earn points
+                </h2>
+              </div>
+              <p className="max-w-xl text-slate-500">
+                Each verified NGO event shows the date, time, location, map link, WhatsApp group, point
+                value, and capacity so users know exactly what they are joining.
+              </p>
             </div>
-          )}
 
-          <div className="grid gap-8 md:grid-cols-3">
-            {PRIZES.map(({ id, brand, title, cost, accent, emoji }) => (
-              <article
-                key={id}
-                className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-lg transition hover:-translate-y-1 hover:shadow-xl"
-              >
-                <div
-                  className={`flex h-36 items-center justify-center bg-gradient-to-br ${accent} text-5xl`}
-                >
-                  {emoji}
-                </div>
-                <div className="flex flex-1 flex-col p-6">
-                  <p className="text-xs font-bold uppercase tracking-widest text-slate-500">
-                    {brand}
-                  </p>
-                  <h3 className="mt-2 text-xl font-bold text-slate-900">{title}</h3>
-                  <p className="mt-2 text-sm text-slate-500">
-                    Cost:{' '}
-                    <span className="font-semibold text-teal-700">
-                      {cost} Point{cost !== 1 ? 's' : ''}
+            <div className="grid gap-7 lg:grid-cols-3">
+              {EVENTS.map((event) => (
+                <EventCard key={event.id} event={event} />
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="ngos" className="scroll-mt-20 border-y border-slate-200 bg-white px-4 py-20 sm:px-6">
+          <div className="mx-auto max-w-7xl">
+            <div className="mb-12 text-center">
+              <p className="text-sm font-bold uppercase tracking-[0.25em] text-cyan-700">Verified NGOs</p>
+              <h2 className="mt-3 text-4xl font-black tracking-tight text-slate-950">
+                Organisations that issue Kindness Points
+              </h2>
+              <p className="mx-auto mt-4 max-w-2xl text-slate-500">
+                Only verified organisations can publish events and confirm attendance, protecting the
+                value of every Kindness Point earned.
+              </p>
+            </div>
+
+            <div className="grid gap-7 lg:grid-cols-3">
+              {NGOS.map((ngo) => (
+                <article key={ngo.name} className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+                  <div className={`flex h-56 items-center justify-center bg-gradient-to-br ${ngo.color}`}>
+                    <div className="flex h-32 w-32 items-center justify-center rounded-full bg-white/20 text-6xl backdrop-blur-sm">
+                      {ngo.icon}
+                    </div>
+                  </div>
+                  <div className="p-7">
+                    <p className="text-xs font-bold uppercase tracking-widest text-cyan-700">{ngo.category}</p>
+                    <h3 className="mt-2 text-2xl font-black text-slate-950">{ngo.name}</h3>
+                    <p className="mt-4 leading-relaxed text-slate-600">{ngo.description}</p>
+                    <span className="mt-6 inline-flex rounded-full bg-emerald-100 px-3 py-1 text-sm font-bold text-emerald-800">
+                      Verified to issue points
                     </span>
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => handleRedeem(cost)}
-                    className="mt-6 w-full rounded-xl bg-slate-900 py-3 text-sm font-semibold text-white transition group-hover:bg-teal-800 hover:bg-teal-700"
-                  >
-                    Redeem
-                  </button>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Phase 2 Future Vision */}
-      <section className="border-t border-slate-200 bg-slate-100 px-4 py-12 sm:px-6">
-        <div className="mx-auto max-w-6xl">
-          <h2 className="mb-6 text-center text-xl font-bold text-slate-700">
-            Phase 2 Scalability
-          </h2>
-          <div className="grid gap-6 sm:grid-cols-2">
-            <div className="rounded-xl border border-dashed border-slate-300 bg-white p-6">
-              <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-teal-100 text-lg">
-                🏛️
-              </div>
-              <h3 className="font-semibold text-slate-800">NGO Portal</h3>
-              <p className="mt-2 text-sm text-slate-500">
-                Dashboard for certified NGOs to schedule cleanups, verify volunteer hours, and
-                issue EcoPoints in real time.
-              </p>
-              <span className="mt-4 inline-block rounded-full bg-slate-200 px-3 py-1 text-xs font-medium text-slate-600">
-                Coming Soon
-              </span>
-            </div>
-
-            <div className="rounded-xl border border-dashed border-slate-300 bg-white p-6">
-              <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-amber-100 text-lg">
-                📢
-              </div>
-              <h3 className="font-semibold text-slate-800">Corporate Sponsor Banner Spaces</h3>
-              <p className="mt-2 text-sm text-slate-500">
-                Premium ad slots for eco-conscious brands to sponsor cleanup events and reach
-                engaged Hong Kong volunteers.
-              </p>
-              <span className="mt-4 inline-block rounded-full bg-slate-200 px-3 py-1 text-xs font-medium text-slate-600">
-                Coming Soon
-              </span>
+                  </div>
+                </article>
+              ))}
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <footer className="border-t border-slate-200 bg-slate-900 px-4 py-6 text-center text-sm text-slate-400">
-        © 2026 EcoTime HK · Protecting Hong Kong&apos;s coastlines, one hour at a time.
+        <section id="marketplace" className="scroll-mt-20 px-4 py-20 sm:px-6">
+          <div className="mx-auto max-w-7xl">
+            <div className="mb-12 text-center">
+              <p className="text-sm font-bold uppercase tracking-[0.25em] text-cyan-700">Sponsor Marketplace</p>
+              <h2 className="mt-3 text-4xl font-black tracking-tight text-slate-950">
+                Spend hard-earned points on sponsor vouchers
+              </h2>
+              <p className="mx-auto mt-4 max-w-2xl text-slate-500">
+                Sponsors issue vouchers for products and services. Users redeem them with Kindness
+                Points earned through verified volunteering.
+              </p>
+            </div>
+
+            <div className="grid gap-7 md:grid-cols-3">
+              {VOUCHERS.map((voucher) => (
+                <article
+                  key={voucher.voucher}
+                  className={`rounded-3xl border ${voucher.border} bg-gradient-to-b ${voucher.color} p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-xl`}
+                >
+                  <p className="text-xs font-bold uppercase tracking-widest text-slate-500">{voucher.sponsor}</p>
+                  <h3 className="mt-3 text-2xl font-black text-slate-950">{voucher.voucher}</h3>
+                  <p className="mt-3 min-h-14 text-slate-600">{voucher.description}</p>
+                  <div className="mt-8 flex items-center justify-between border-t border-slate-900/10 pt-5">
+                    <span className="text-xl font-black text-cyan-800">{voucher.cost} pts</span>
+                    <button
+                      type="button"
+                      className="rounded-full bg-white px-5 py-2 text-sm font-black text-slate-900 shadow-sm transition hover:bg-slate-950 hover:text-white"
+                    >
+                      Redeem
+                    </button>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section
+          id="leaderboards"
+          className="scroll-mt-20 border-t border-slate-200 bg-gradient-to-b from-cyan-50/70 to-white px-4 py-20 sm:px-6"
+        >
+          <div className="mx-auto max-w-7xl">
+            <div className="mb-12 text-center">
+              <p className="text-sm font-bold uppercase tracking-[0.25em] text-cyan-700">Leaderboards</p>
+              <h2 className="mt-3 text-4xl font-black tracking-tight text-slate-950">
+                Celebrate members and sponsors making the biggest ripple
+              </h2>
+            </div>
+
+            <div className="grid gap-7 lg:grid-cols-3">
+              <LeaderboardTable
+                title="All-Time Top Members"
+                subtitle="Lifetime Kindness Points earned"
+                rows={ALL_TIME_MEMBERS}
+              />
+              <LeaderboardTable
+                title="Monthly Top Members"
+                subtitle="Top 10 earners this month"
+                rows={MONTHLY_MEMBERS}
+              />
+              <LeaderboardTable
+                title="Top Sponsors"
+                subtitle="Points redeemed with each sponsor"
+                rows={SPONSOR_LEADERS}
+              />
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="border-t border-slate-200 bg-white px-4 py-8 text-center text-sm text-slate-500">
+        © 2026 The Ripple Effect · Far-reaching effects from individual action.
       </footer>
     </div>
-  )
+  );
 }
