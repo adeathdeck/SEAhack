@@ -147,42 +147,56 @@ const SPONSOR_LEADERS = [
   ['Lululemon HK', 410],
 ];
 
-const EXPLANATION_SLIDES = [
+const ECOSYSTEM_PARTICIPANTS = [
   {
-    eyebrow: 'The Hook',
-    title: 'Every massive wave starts with a single drop.',
-    body: 'What if we could turn human kindness into a measurable, rewarding, and sustainable global currency?',
-    visual: '💧',
-    color: 'from-blue-700 to-blue-900',
-    points: ['A single hour matters', 'Small actions compound', 'Impact becomes visible'],
+    title: 'People who want to help',
+    icon: '🙋',
+    note: 'Find meaningful local events, show up, and turn time into Drops.',
+    benefit: 'Feel seen, build an impact record, and redeem little thank-you rewards.',
   },
   {
-    eyebrow: 'The Problem',
-    title: 'Doing good is fragmented.',
-    body: 'Volunteers, NGOs, and sponsors all want impact, but the current system is hard to navigate and difficult to measure.',
-    visual: '〰️',
-    color: 'from-blue-600 to-cyan-800',
-    points: [
-      'Volunteers struggle to find verified NGOs',
-      'NGOs face churn and limited marketing',
-      'Sponsors lack transparent ESG engagement',
-    ],
+    title: 'Trusted NGOs',
+    icon: '🤝',
+    note: 'Post verified opportunities and confirm who attended after each event.',
+    benefit: 'Spend less time recruiting and more time doing the work.',
   },
   {
-    eyebrow: 'The Solution',
-    title: 'The Ripple Effect connects the whole ecosystem.',
-    body: 'A unified platform that gamifies social impact by connecting eager volunteers, vetted NGOs, and purposeful brands.',
-    visual: '🌊',
-    color: 'from-blue-500 to-blue-800',
-    points: ['Discover verified events', 'Earn 1 Drop per service hour', 'Redeem rewards from sponsors'],
+    title: 'Purposeful sponsors',
+    icon: '🏢',
+    note: 'Offer vouchers, products, or funding that reward real volunteer time.',
+    benefit: 'Support good work while receiving clear impact stories and metrics.',
+  },
+];
+
+const ECOSYSTEM_FLOW = [
+  'Choose a cause',
+  'Join an event',
+  'Get verified',
+  'Earn Drops',
+  'Redeem rewards',
+];
+
+const HOW_IT_WORKS_STEPS = [
+  {
+    title: 'Find a verified cause',
+    number: '1',
+    copy: 'Browse trusted NGO events across animal care, ocean cleanup, food relief, and more.',
+    mockup: ['Harbour Paws Rescue', 'Clean Oceans HK', 'Kind Kitchen HK'],
+    icon: '🔎',
   },
   {
-    eyebrow: 'The Win-Win-Win',
-    title: 'Everyone receives value from the same ripple.',
-    body: 'Volunteers get rewards and a social impact resume. NGOs get motivated volunteers. Sponsors get transparent metrics and brand loyalty.',
-    visual: '✨',
-    color: 'from-cyan-600 to-blue-900',
-    points: ['Volunteers: rewards and community', 'NGOs: event tools and attendance', 'Sponsors: metrics and loyalty'],
+    title: 'Show up and get verified',
+    number: '2',
+    copy: 'Join the event, volunteer your time, and let the NGO confirm your attendance.',
+    mockup: ['Checked in', '3 hours served', 'Verified by NGO'],
+    icon: '✅',
+  },
+  {
+    title: 'Earn Drops and redeem',
+    number: '3',
+    copy: 'Every verified hour becomes 1 Drop you can spend on sponsor rewards.',
+    mockup: ['+3 Drops', 'Fineprint coffee', 'Patagonia reward'],
+    icon: '🎁',
   },
 ];
 
@@ -311,9 +325,9 @@ function LeaderboardTable({ title, subtitle, rows }) {
 
 export default function App() {
   const [ripples, setRipples] = useState([]);
-  const [activeExplanationSlide, setActiveExplanationSlide] = useState(0);
+  const [activeStep, setActiveStep] = useState(0);
   const lastRippleAt = useRef(0);
-  const currentExplanation = EXPLANATION_SLIDES[activeExplanationSlide];
+  const currentStep = HOW_IT_WORKS_STEPS[activeStep];
 
   const handleHeroPointerMove = (event) => {
     if (event.timeStamp - lastRippleAt.current < 120) return;
@@ -343,14 +357,12 @@ export default function App() {
     setRipples((current) => current.filter((ripple) => ripple.id !== id));
   };
 
-  const goToPreviousSlide = () => {
-    setActiveExplanationSlide((current) =>
-      current === 0 ? EXPLANATION_SLIDES.length - 1 : current - 1
-    );
+  const goToPreviousStep = () => {
+    setActiveStep((current) => (current === 0 ? HOW_IT_WORKS_STEPS.length - 1 : current - 1));
   };
 
-  const goToNextSlide = () => {
-    setActiveExplanationSlide((current) => (current + 1) % EXPLANATION_SLIDES.length);
+  const goToNextStep = () => {
+    setActiveStep((current) => (current + 1) % HOW_IT_WORKS_STEPS.length);
   };
 
   return (
@@ -441,83 +453,99 @@ export default function App() {
             <div className="mx-auto max-w-4xl text-center">
               <p className="text-sm font-bold uppercase tracking-[0.25em] text-blue-700">How It Works</p>
               <h2 className="mt-4 text-4xl font-black tracking-tight text-blue-950 sm:text-5xl">
-                The idea, one ripple at a time.
+                A simple circle of kindness.
               </h2>
               <p className="mx-auto mt-5 max-w-2xl text-lg font-medium leading-relaxed text-blue-950/65">
-                Use the arrows to move through the core story without overwhelming the page.
+                People help verified NGOs, earn Drops for their time, and use those Drops for
+                rewards from sponsors who want to support real impact.
               </p>
             </div>
 
-            <div className="mt-14 overflow-hidden rounded-[2rem] border border-blue-100 bg-white shadow-xl shadow-blue-950/10">
-              <div className="grid min-h-[460px] lg:grid-cols-[0.95fr_1.05fr]">
-                <div className={`relative flex items-center justify-center overflow-hidden bg-gradient-to-br ${currentExplanation.color} p-10 text-white`}>
-                  <div className="absolute inset-0 opacity-25">
-                    <div className="absolute left-10 top-10 h-56 w-56 rounded-full border border-white/60" />
-                    <div className="absolute bottom-8 right-8 h-72 w-72 rounded-[45%_55%_60%_40%] border border-white/40" />
-                    <div className="absolute left-1/2 top-1/2 h-40 w-64 -translate-x-1/2 -translate-y-1/2 rounded-[60%_40%_55%_45%] border border-white/50" />
-                  </div>
-                  <div className="relative text-center">
-                    <div className="mx-auto flex h-32 w-32 items-center justify-center rounded-[2rem] bg-white/15 text-6xl backdrop-blur-sm">
-                      {currentExplanation.visual}
+            <div className="mt-14 overflow-hidden rounded-[2rem] bg-gradient-to-br from-blue-700 via-blue-600 to-cyan-500 p-6 shadow-2xl shadow-blue-950/20 sm:p-10">
+              <div className="mx-auto max-w-4xl text-center text-white">
+                <span className="inline-flex rounded-full bg-white px-4 py-2 text-sm font-black text-blue-800 shadow-sm">
+                  How it works
+                </span>
+                <h3 className="mt-7 text-4xl font-black tracking-tight sm:text-5xl">
+                  3 easy steps to create a ripple
+                </h3>
+                <p className="mx-auto mt-5 max-w-2xl text-base font-medium leading-relaxed text-blue-50/85">
+                  Pick a verified event, give your time, then turn your impact into Drops and rewards.
+                </p>
+              </div>
+
+              <div className="mx-auto mt-12 max-w-3xl">
+                <article className="relative overflow-hidden rounded-3xl border border-white/15 bg-white/15 p-6 text-white shadow-xl shadow-blue-950/10 backdrop-blur-md sm:p-8">
+                  <div className="flex items-start justify-between gap-4">
+                    <div>
+                      <p className="text-sm font-black uppercase tracking-[0.24em] text-blue-100">
+                        Step {currentStep.number} / {HOW_IT_WORKS_STEPS.length}
+                      </p>
+                      <h4 className="mt-3 text-3xl font-black tracking-tight sm:text-4xl">
+                        {currentStep.title}
+                      </h4>
+                      <p className="mt-4 max-w-xl text-base leading-relaxed text-blue-50/85">
+                        {currentStep.copy}
+                      </p>
                     </div>
-                    <p className="mt-8 text-sm font-black uppercase tracking-[0.3em] text-blue-100">
-                      Slide {activeExplanationSlide + 1} / {EXPLANATION_SLIDES.length}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex flex-col justify-center p-7 sm:p-10 lg:p-14">
-                  <span className="w-fit rounded-full bg-blue-100 px-3 py-1 text-xs font-black uppercase tracking-widest text-blue-800">
-                    {currentExplanation.eyebrow}
-                  </span>
-                  <h3 className="mt-6 text-3xl font-black tracking-tight text-blue-950 sm:text-4xl">
-                    {currentExplanation.title}
-                  </h3>
-                  <p className="mt-5 text-lg font-medium leading-relaxed text-blue-950/65">
-                    {currentExplanation.body}
-                  </p>
-
-                  <div className="mt-8 grid gap-3">
-                    {currentExplanation.points.map((point) => (
-                      <div key={point} className="flex items-center gap-3 rounded-2xl bg-blue-50 p-4">
-                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blue-700 text-sm font-black text-white">
-                          ✓
-                        </span>
-                        <p className="font-semibold text-blue-950/80">{point}</p>
-                      </div>
-                    ))}
+                    <span className="hidden h-16 w-16 shrink-0 items-center justify-center rounded-3xl bg-white/15 text-4xl sm:flex">
+                      {currentStep.icon}
+                    </span>
                   </div>
 
-                  <div className="mt-10 flex flex-wrap items-center justify-between gap-4">
-                    <div className="flex gap-2">
-                      {EXPLANATION_SLIDES.map((slide, index) => (
-                        <button
-                          key={slide.eyebrow}
-                          type="button"
-                          onClick={() => setActiveExplanationSlide(index)}
-                          aria-label={`Go to ${slide.eyebrow}`}
-                          className={`h-2.5 rounded-full transition-all ${
-                            activeExplanationSlide === index ? 'w-9 bg-blue-700' : 'w-2.5 bg-blue-200 hover:bg-blue-300'
+                  <div className="relative mt-10 min-h-72">
+                    <div className="absolute left-0 top-4 flex h-24 w-24 items-center justify-center rounded-3xl bg-white/15 text-5xl">
+                      {currentStep.icon}
+                    </div>
+                    <div className="absolute left-14 top-20 w-[82%] rotate-[-4deg] rounded-3xl bg-white p-5 text-blue-950 shadow-2xl sm:left-28 sm:w-[70%]">
+                      {currentStep.mockup.map((item, index) => (
+                        <div
+                          key={item}
+                          className={`flex items-center gap-3 border-blue-50 py-3 text-base font-black ${
+                            index < currentStep.mockup.length - 1 ? 'border-b' : ''
                           }`}
-                        />
+                        >
+                          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-100 text-sm text-blue-700">
+                            {index + 1}
+                          </span>
+                          {item}
+                        </div>
                       ))}
                     </div>
-                    <div className="flex gap-3">
+                    <div className="absolute bottom-3 left-5 h-36 w-36 rounded-full border-2 border-white/45" />
+                    <div className="absolute bottom-8 right-8 h-24 w-36 rounded-[55%_45%_60%_40%] border-2 border-white/30" />
+                  </div>
+                </article>
+
+                <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
+                  <div className="flex gap-2">
+                    {HOW_IT_WORKS_STEPS.map((step, index) => (
                       <button
+                        key={step.title}
                         type="button"
-                        onClick={goToPreviousSlide}
-                        className="rounded-full border border-blue-200 px-5 py-3 text-sm font-black text-blue-800 transition hover:bg-blue-50"
-                      >
-                        ← Previous
-                      </button>
-                      <button
-                        type="button"
-                        onClick={goToNextSlide}
-                        className="rounded-full bg-blue-700 px-5 py-3 text-sm font-black text-white transition hover:bg-blue-800"
-                      >
-                        Next →
-                      </button>
-                    </div>
+                        onClick={() => setActiveStep(index)}
+                        aria-label={`Go to ${step.title}`}
+                        className={`h-2.5 rounded-full transition-all ${
+                          activeStep === index ? 'w-10 bg-white' : 'w-2.5 bg-white/35 hover:bg-white/60'
+                        }`}
+                      />
+                    ))}
+                  </div>
+                  <div className="flex gap-3">
+                    <button
+                      type="button"
+                      onClick={goToPreviousStep}
+                      className="rounded-full border border-white/25 px-5 py-3 text-sm font-black text-white transition hover:bg-white/10"
+                    >
+                      ← Previous
+                    </button>
+                    <button
+                      type="button"
+                      onClick={goToNextStep}
+                      className="rounded-full bg-white px-5 py-3 text-sm font-black text-blue-800 transition hover:bg-blue-50"
+                    >
+                      Next →
+                    </button>
                   </div>
                 </div>
               </div>
