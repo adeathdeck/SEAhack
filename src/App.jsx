@@ -1,632 +1,420 @@
-import { useRef, useState } from 'react';
+import { useMemo, useState } from 'react';
 
 const NAV_LINKS = [
-  { label: 'Events', id: 'events' },
-  { label: 'NGOs', id: 'ngos' },
-  { label: 'Marketplace', id: 'marketplace' },
-  { label: 'Sponsors', id: 'sponsors' },
-  { label: 'Leaderboards', id: 'leaderboards' },
+  { label: 'Shop', id: 'shop' },
+  { label: 'Collections', id: 'collections' },
+  { label: 'Story', id: 'story' },
+  { label: 'Reviews', id: 'reviews' },
 ];
 
-const EVENTS = [
+const PRODUCTS = [
   {
-    id: 'paws',
-    title: 'Kennel Care & Dog Walking Morning',
-    ngo: 'Harbour Paws Rescue',
-    type: 'Animal shelter',
-    date: 'Sat, 19 July 2026',
-    time: '9:00 AM - 12:00 PM',
-    location: 'Sai Kung Animal Shelter',
-    mapUrl: 'https://www.google.com/maps/search/?api=1&query=Sai+Kung+Hong+Kong',
-    whatsappUrl: 'https://wa.me/85200000000',
-    points: 3,
-    capacity: 18,
-    limit: 30,
-    color: 'from-blue-300 to-blue-600',
+    id: 'classic-bear',
+    name: 'Classic Bear Beanie',
+    tagline: 'The original red & honey combo',
+    price: 34,
+    category: 'Beanies',
+    badge: 'Bestseller',
+    colors: ['Red', 'Honey', 'Cream'],
+    rating: 4.9,
+    reviews: 428,
+    description:
+      'Soft merino wool beanie with embroidered bear ears and our signature red band. Cozy enough for misty mornings in the forest.',
+    hatStyle: 'beanie-red',
+  },
+  {
+    id: 'honey-pot',
+    name: 'Honey Pot Bucket Hat',
+    tagline: 'Sweet shade for sunny days',
+    price: 38,
+    category: 'Bucket Hats',
+    badge: 'New',
+    colors: ['Golden', 'Amber', 'Cream'],
+    rating: 4.8,
+    reviews: 156,
+    description:
+      'Wide-brim bucket hat with honey-drip embroidery and a soft cotton lining. Perfect for picnics and pondering.',
+    hatStyle: 'bucket-honey',
+  },
+  {
+    id: 'hundred-acre',
+    name: 'Hundred Acre Explorer Cap',
+    tagline: 'Adventure-ready forest cap',
+    price: 32,
+    category: 'Caps',
+    badge: null,
+    colors: ['Forest Green', 'Khaki', 'Navy'],
+    rating: 4.7,
+    reviews: 203,
+    description:
+      'Lightweight cotton cap with a curved brim and woodland patch. Adjustable strap for every explorer.',
+    hatStyle: 'cap-forest',
+  },
+  {
+    id: 'fluffy-ears',
+    name: 'Fluffy Ears Winter Hat',
+    tagline: 'Extra cozy for chilly days',
+    price: 42,
+    category: 'Beanies',
+    badge: 'Cozy Pick',
+    colors: ['Brown', 'Cream', 'Gray'],
+    rating: 5.0,
+    reviews: 312,
+    description:
+      'Plush fleece beanie with oversized faux-fur bear ears. Lined for warmth on the frostiest forest walks.',
+    hatStyle: 'beanie-fluffy',
+  },
+  {
+    id: 'striped-knit',
+    name: 'Striped Knit Bear Hat',
+    tagline: 'Hand-knit charm, every time',
+    price: 36,
+    category: 'Beanies',
+    badge: null,
+    colors: ['Red & Cream', 'Honey & Brown'],
+    rating: 4.6,
+    reviews: 89,
+    description:
+      'Chunky knit stripes inspired by a certain bear\'s favorite shirt. Fold-over cuff with a tiny honey pot charm.',
+    hatStyle: 'beanie-striped',
+  },
+  {
+    id: 'bounce-cap',
+    name: 'Bounce Back Trucker Cap',
+    tagline: 'Spring in every step',
+    price: 30,
+    category: 'Caps',
+    badge: 'Fun',
+    colors: ['Orange', 'Black', 'White'],
+    rating: 4.5,
+    reviews: 74,
+    description:
+      'Mesh-back trucker with bold stripes and a cheerful bounce logo. For days when you need extra energy.',
+    hatStyle: 'cap-trucker',
+  },
+  {
+    id: 'cloud-gray',
+    name: 'Cloudy Day Slouch Beanie',
+    tagline: 'Soft comfort for thoughtful days',
+    price: 34,
+    category: 'Beanies',
+    badge: null,
+    colors: ['Gray', 'Blue Gray', 'Charcoal'],
+    rating: 4.8,
+    reviews: 167,
+    description:
+      'Relaxed slouch fit in heathered wool blend. Subtle embroidered tail detail on the back — a quiet nod to a dear friend.',
+    hatStyle: 'beanie-slouch',
+  },
+  {
+    id: 'mini-bear',
+    name: 'Little Cub Beanie',
+    tagline: 'Sized for the smallest adventurers',
+    price: 26,
+    category: 'Kids',
+    badge: 'Kids',
+    colors: ['Red', 'Pink', 'Honey'],
+    rating: 4.9,
+    reviews: 241,
+    description:
+      'Adorable mini beanie with soft ears for toddlers and little cubs. Same quality, pint-sized charm.',
+    hatStyle: 'beanie-mini',
+  },
+];
+
+const COLLECTIONS = [
+  {
+    title: 'Forest Classics',
+    copy: 'Timeless bear beanies in red, honey, and cream — our most loved styles.',
+    icon: '🌲',
+    gradient: 'from-forest-700 to-forest-500',
+    count: 12,
+  },
+  {
+    title: 'Honey Harvest',
+    copy: 'Golden tones and sweet details for sunny days and honey hunts.',
+    icon: '🍯',
+    gradient: 'from-honey-600 to-honey-400',
+    count: 8,
+  },
+  {
+    title: 'Woodland Friends',
+    copy: 'Caps and beanies inspired by every friend in the hundred acre wood.',
     icon: '🐾',
-    bannerImage: '/event-banner-paws.png',
-  },
-  {
-    id: 'ocean',
-    title: 'Big Wave Bay Ocean Cleanup',
-    ngo: 'Clean Oceans Hong Kong',
-    type: 'Beach cleanup',
-    date: 'Sun, 20 July 2026',
-    time: '8:30 AM - 11:30 AM',
-    location: 'Big Wave Bay Beach',
-    mapUrl: 'https://www.google.com/maps/search/?api=1&query=Big+Wave+Bay+Beach+Hong+Kong',
-    whatsappUrl: 'https://wa.me/85200000000',
-    points: 3,
-    capacity: 24,
-    limit: 30,
-    color: 'from-blue-500 to-blue-800',
-    icon: '🌊',
-    bannerImage: '/event-banner-ocean.png',
-  },
-  {
-    id: 'food',
-    title: 'Community Meal Prep & Distribution',
-    ngo: 'Kind Kitchen HK',
-    type: 'Food kitchen',
-    date: 'Sat, 26 July 2026',
-    time: '10:00 AM - 2:00 PM',
-    location: 'Sham Shui Po Community Kitchen',
-    mapUrl: 'https://www.google.com/maps/search/?api=1&query=Sham+Shui+Po+Hong+Kong',
-    whatsappUrl: 'https://wa.me/85200000000',
-    points: 4,
-    capacity: 12,
-    limit: 30,
-    color: 'from-sky-300 to-cyan-700',
-    icon: '🍲',
-    bannerImage: '/event-banner-food.png',
+    gradient: 'from-bear-brown to-amber-700',
+    count: 15,
   },
 ];
 
-const NGOS = [
+const REVIEWS = [
   {
-    name: 'Harbour Paws Rescue',
-    category: 'Animal shelter',
-    description:
-      'A verified animal welfare organisation helping abandoned pets through shelter care, adoption support, feeding shifts, and dog walking volunteer programmes.',
-    color: 'from-blue-200 via-blue-400 to-blue-700',
-    icon: '🐕',
-    impact: 'Rescued 240+ animals and hosted 68 adoption days across Sai Kung and Kowloon.',
-    details:
-      'Volunteers help with dog walking, kennel cleaning, feeding routines, enrichment play, adoption events, and social content that helps animals find homes.',
-    coverPhoto: '/harbour-paws-1.png',
-    photos: [
-      {
-        src: '/harbour-paws-1.png',
-        alt: 'Volunteers caring for dogs at Harbour Paws adoption and rehoming centre',
-      },
-      {
-        src: '/harbour-paws-2.png',
-        alt: 'Adoption support area with volunteers, shelter care, and dog walking activities',
-      },
-      {
-        src: '/harbour-paws-3.png',
-        alt: 'Harbour Paws volunteers walking and socializing rescue dogs at the shelter',
-      },
-      {
-        src: '/harbour-paws-4.png',
-        alt: 'Volunteer-led rescue dog care and adoption support around kennel grounds',
-      },
-    ],
+    name: 'Christopher R.',
+    location: 'Ashdown Forest',
+    text: 'The Classic Bear Beanie is exactly what I imagined — soft, warm, and the ears are perfectly silly. I wear it on every adventure.',
+    stars: 5,
+    product: 'Classic Bear Beanie',
   },
   {
-    name: 'Clean Oceans Hong Kong',
-    category: 'Ocean cleanup',
-    description:
-      'A coastal action group dedicated to removing marine waste from Hong Kong beaches, tracking debris data, and educating communities on ocean protection.',
-    color: 'from-cyan-200 via-blue-500 to-blue-800',
-    icon: '🪸',
-    impact: 'Removed 11,800 kg of waste from Hong Kong shorelines with verified community cleanups.',
-    details:
-      'Volunteers join beach sweeps, sort collected waste, record plastic data, and help educate first-time participants about ocean pollution.',
-    coverPhoto: '/clean-ocean-1.png',
-    photos: [
-      {
-        src: '/clean-ocean-1.png',
-        alt: 'Volunteers removing marine waste from a floating collection zone',
-      },
-      {
-        src: '/clean-ocean-2.png',
-        alt: 'Large community shoreline cleanup with support boats and sorting teams',
-      },
-      {
-        src: '/clean-ocean-3.png',
-        alt: 'Volunteers gathering plastic and debris across a rocky beach',
-      },
-      {
-        src: '/clean-ocean-4.png',
-        alt: 'Evening coastal cleanup with collected waste loaded onto a support boat',
-      },
-    ],
+    name: 'Maria S.',
+    location: 'Portland, OR',
+    text: 'Bought the Honey Pot Bucket Hat for my daughter and she refuses to take it off. Quality is outstanding and shipping was fast!',
+    stars: 5,
+    product: 'Honey Pot Bucket Hat',
   },
   {
-    name: 'Kind Kitchen HK',
-    category: 'Food kitchen & distributor',
-    description:
-      'A community kitchen preparing meals, rescuing surplus food, and distributing essential supplies to families, elderly residents, and people in need.',
-    color: 'from-sky-200 via-cyan-500 to-blue-700',
-    icon: '🥬',
-    impact: 'Prepared 32,000+ meals and redistributed surplus ingredients to vulnerable communities.',
-    details:
-      'Volunteers support meal prep, packing, delivery routes, pantry sorting, and friendly check-ins with elderly residents and families.',
-    coverPhoto: '/kind-kitchen-1.png',
-    photos: [
-      {
-        src: '/kind-kitchen-1.png',
-        alt: 'Kind Kitchen volunteers preparing rescued food and packing essential supplies',
-      },
-      {
-        src: '/kind-kitchen-2.png',
-        alt: 'Community volunteers organizing meal prep and food rescue distribution',
-      },
-      {
-        src: '/kind-kitchen-3.png',
-        alt: 'Food rescue sorting station with volunteers packing support boxes',
-      },
-      {
-        src: '/kind-kitchen-4.png',
-        alt: 'Kind Kitchen team handling meal pickup and pantry support operations',
-      },
-    ],
-  },
-];
-
-const VOUCHERS = [
-  {
-    sponsor: 'Fineprint',
-    voucher: 'Coffee Voucher',
-    cost: 2,
-    description: 'Redeem one handcrafted coffee after a morning of volunteering.',
-    color: 'from-white to-blue-50',
-    border: 'border-blue-100',
+    name: 'James T.',
+    location: 'London, UK',
+    text: 'The Fluffy Ears Winter Hat kept me warm through a whole snowy winter. Already ordered two more as gifts.',
+    stars: 5,
+    product: 'Fluffy Ears Winter Hat',
   },
   {
-    sponsor: 'Patagonia HK',
-    voucher: 'Collaboration T-Shirt',
-    cost: 50,
-    description: 'Limited The Ripple Effect x Patagonia HK volunteer tee.',
-    color: 'from-blue-50 to-cyan-100',
-    border: 'border-blue-100',
-  },
-  {
-    sponsor: 'Slowood',
-    voucher: 'HK$50 Sustainable Shopping Voucher',
-    cost: 25,
-    description: 'Spend points on zero-waste home goods and pantry staples.',
-    color: 'from-white to-sky-100',
-    border: 'border-blue-100',
-  },
-];
-
-const ALL_TIME_MEMBERS = [
-  ['Maya Chen', 428],
-  ['Jason Wong', 392],
-  ['Priya Shah', 351],
-  ['Alex Lau', 330],
-  ['Sofia Leung', 298],
-  ['Marcus Ng', 276],
-  ['Ella Ho', 241],
-  ['Ryan Chan', 220],
-  ['Aisha Malik', 205],
-  ['Tommy Yip', 188],
-];
-
-const MONTHLY_MEMBERS = [
-  ['Nicole Tang', 64],
-  ['Sam Hui', 58],
-  ['Mei Lin', 53],
-  ['Daniel Yu', 49],
-  ['Hannah Lee', 45],
-  ['Arjun Patel', 42],
-  ['Chloe Mak', 39],
-  ['Ben Cheung', 36],
-  ['Grace Lam', 34],
-  ['Owen Tsang', 31],
-];
-
-const SPONSOR_LEADERS = [
-  ['Fineprint', 1240],
-  ['Patagonia HK', 890],
-  ['Slowood', 760],
-  ['Plant Sifu', 520],
-  ['Lululemon HK', 410],
-];
-
-const SPONSOR_BENEFITS = [
-  {
-    title: 'Free marketing',
-    copy: 'Get exposure to thousands of active volunteers discovering rewards every week.',
-    icon: '📣',
-    iconImage: '/sponsor-benefit-marketing.png',
-  },
-  {
-    title: 'Direct results',
-    copy: 'Track redemptions and repeat visits so you can measure real customer outcomes.',
-    icon: '📈',
-    iconImage: '/sponsor-benefit-results.png',
-  },
-  {
-    title: 'Community goodwill',
-    copy: 'Align your brand with trusted NGOs and visible impact across Hong Kong.',
-    icon: '🤝',
-    iconImage: '/sponsor-benefit-goodwill.png',
-  },
-  {
-    title: 'Done-for-you promotion',
-    copy: 'We provide ready-to-post social content, banners, and campaign photos featuring your logo so your sponsorship turns into visible brand growth fast.',
-    icon: '⚡',
-    iconImage: '/sponsor-benefit-content.png',
-  },
-];
-
-const SPONSOR_STEPS = [
-  {
-    title: 'Sign up',
-    copy: 'Quick business registration to join the sponsor network.',
-  },
-  {
-    title: 'Create offers',
-    copy: 'Upload vouchers, merchandise, or experiences volunteers can redeem.',
-  },
-  {
-    title: 'Go live',
-    copy: 'Your rewards appear in the marketplace for verified volunteers.',
-  },
-  {
-    title: 'Track and amplify',
-    copy: 'Monitor performance and use our marketing kit to share your impact.',
-  },
-];
-
-const LOCAL_SPONSORS = [
-  {
-    name: 'Neighborhood Cafe',
-    quote: 'Volunteer redemptions turned into weekday repeat customers within the first month.',
-    style: 'from-emerald-50 to-teal-100',
-  },
-  {
-    name: 'Harbour Fitness Studio',
-    quote: 'Our sponsor offer filled beginner classes and introduced us to a purpose-driven community.',
-    style: 'from-sky-50 to-blue-100',
-  },
-  {
-    name: 'Sai Kung Eco Shop',
-    quote: 'The partnership boosted in-store visits while strengthening our local sustainability mission.',
-    style: 'from-cyan-50 to-blue-100',
-  },
-];
-
-const VOLUNTEER_NAMES = [
-  'Maya Chen',
-  'Sam Wong',
-  'Priya Shah',
-  'Alex Lau',
-  'Nicole Tang',
-  'Jason Ho',
-];
-
-const ECOSYSTEM_PARTICIPANTS = [
-  {
-    title: 'People who want to help',
-    icon: '🙋',
-    note: 'Find meaningful local events, show up, and turn time into Drops.',
-    benefit: 'Feel seen, build an impact record, and redeem little thank-you rewards.',
-  },
-  {
-    title: 'Trusted NGOs',
-    icon: '🤝',
-    note: 'Post verified opportunities and confirm who attended after each event.',
-    benefit: 'Spend less time recruiting and more time doing the work.',
-  },
-  {
-    title: 'Purposeful sponsors',
-    icon: '🏢',
-    note: 'Offer vouchers, products, or funding that reward real volunteer time.',
-    benefit: 'Support good work while receiving clear impact stories and metrics.',
-  },
-];
-
-const ECOSYSTEM_FLOW = [
-  'Choose a cause',
-  'Join an event',
-  'Get verified',
-  'Earn Drops',
-  'Redeem rewards',
-];
-
-const HOW_IT_WORKS_STEPS = [
-  {
-    title: 'Find a verified cause',
-    number: '1',
-    copy: 'Browse trusted NGO events across animal care, ocean cleanup, food relief, and more.',
-    mockup: ['Harbour Paws Rescue', 'Clean Oceans HK', 'Kind Kitchen HK'],
-    icon: '🔎',
-    slideImage: '/how-it-works-find.png',
-  },
-  {
-    title: 'Show up and get verified',
-    number: '2',
-    copy: 'Join the event, volunteer your time, and let the NGO confirm your attendance.',
-    mockup: ['Checked in', '3 hours served', 'Verified by NGO'],
-    icon: '✅',
-    slideImage: '/how-it-works-verified.png',
-  },
-  {
-    title: 'Earn Drops and redeem',
-    number: '3',
-    copy: 'Every verified hour becomes 1 Drop you can spend on sponsor rewards.',
-    mockup: ['+3 Drops', 'Fineprint coffee', 'Patagonia reward'],
-    icon: '🎁',
-    slideImage: '/how-it-works-redeem.png',
+    name: 'Elena K.',
+    location: 'Toronto, CA',
+    text: 'Such a charming store! The packaging even came with a little honey stick. The Little Cub Beanie is adorable.',
+    stars: 5,
+    product: 'Little Cub Beanie',
   },
 ];
 
 function scrollToSection(id) {
   const element = document.getElementById(id);
   if (!element) return;
-  const top = element.getBoundingClientRect().top + window.scrollY - 72;
+  const top = element.getBoundingClientRect().top + window.scrollY - 80;
   window.scrollTo({ top, behavior: 'smooth' });
 }
 
-function RippleLogo() {
+function HatIllustration({ style, className = '' }) {
+  const illustrations = {
+    'beanie-red': (
+      <svg viewBox="0 0 120 120" className={className} aria-hidden="true">
+        <ellipse cx="60" cy="95" rx="45" ry="8" fill="rgba(120,53,15,0.1)" />
+        <path d="M25 75 Q60 20 95 75 Q95 95 60 98 Q25 95 25 75" fill="#e63946" />
+        <path d="M30 72 Q60 28 90 72" fill="none" stroke="#c1121f" strokeWidth="2" />
+        <circle cx="40" cy="55" r="12" fill="#8b5a2b" />
+        <circle cx="80" cy="55" r="12" fill="#8b5a2b" />
+        <ellipse cx="40" cy="50" rx="6" ry="8" fill="#a0522d" />
+        <ellipse cx="80" cy="50" rx="6" ry="8" fill="#a0522d" />
+        <path d="M55 85 Q60 90 65 85" fill="none" stroke="#fef9ef" strokeWidth="2" strokeLinecap="round" />
+      </svg>
+    ),
+    'bucket-honey': (
+      <svg viewBox="0 0 120 120" className={className} aria-hidden="true">
+        <ellipse cx="60" cy="95" rx="42" ry="7" fill="rgba(120,53,15,0.1)" />
+        <path d="M30 55 L25 80 Q60 92 95 80 L90 55 Z" fill="#fbbf24" />
+        <ellipse cx="60" cy="55" rx="32" ry="10" fill="#f59e0b" />
+        <path d="M50 65 Q60 75 70 65" fill="#d97706" opacity="0.6" />
+        <text x="60" y="72" textAnchor="middle" fontSize="14" fill="#92400e">🍯</text>
+      </svg>
+    ),
+    'cap-forest': (
+      <svg viewBox="0 0 120 120" className={className} aria-hidden="true">
+        <ellipse cx="60" cy="95" rx="40" ry="7" fill="rgba(120,53,15,0.1)" />
+        <path d="M25 70 Q60 35 95 70 L95 78 Q60 85 25 78 Z" fill="#166534" />
+        <path d="M55 70 L95 82 Q97 84 95 86 L55 76 Z" fill="#14532d" />
+        <circle cx="60" cy="58" r="8" fill="#fef9ef" opacity="0.3" />
+        <text x="60" y="62" textAnchor="middle" fontSize="10" fill="#fef9ef">🌲</text>
+      </svg>
+    ),
+    'beanie-fluffy': (
+      <svg viewBox="0 0 120 120" className={className} aria-hidden="true">
+        <ellipse cx="60" cy="95" rx="44" ry="8" fill="rgba(120,53,15,0.1)" />
+        <path d="M22 78 Q60 18 98 78 Q98 96 60 99 Q22 96 22 78" fill="#8b5a2b" />
+        <circle cx="35" cy="42" r="16" fill="#a0522d" />
+        <circle cx="85" cy="42" r="16" fill="#a0522d" />
+        <circle cx="35" cy="38" r="10" fill="#c9956c" opacity="0.5" />
+        <circle cx="85" cy="38" r="10" fill="#c9956c" opacity="0.5" />
+        <ellipse cx="60" cy="82" rx="8" ry="5" fill="#6b4423" />
+      </svg>
+    ),
+    'beanie-striped': (
+      <svg viewBox="0 0 120 120" className={className} aria-hidden="true">
+        <ellipse cx="60" cy="95" rx="43" ry="8" fill="rgba(120,53,15,0.1)" />
+        <path d="M24 76 Q60 22 96 76 Q96 95 60 98 Q24 95 24 76" fill="#e63946" />
+        <path d="M28 68 Q60 30 92 68" fill="none" stroke="#fef9ef" strokeWidth="6" />
+        <path d="M30 78 Q60 40 90 78" fill="none" stroke="#fef9ef" strokeWidth="4" />
+        <rect x="52" y="88" width="16" height="8" rx="4" fill="#fbbf24" />
+      </svg>
+    ),
+    'cap-trucker': (
+      <svg viewBox="0 0 120 120" className={className} aria-hidden="true">
+        <ellipse cx="60" cy="95" rx="40" ry="7" fill="rgba(120,53,15,0.1)" />
+        <path d="M28 68 Q60 38 92 68 L92 76 Q60 82 28 76 Z" fill="#ea580c" />
+        <path d="M28 68 L28 76 Q60 80 92 76 L92 68" fill="#c2410c" opacity="0.5" />
+        <path d="M52 68 L92 80 Q94 82 92 84 L52 74 Z" fill="#9a3412" />
+        <path d="M35 60 L85 60" stroke="#fef9ef" strokeWidth="3" />
+        <path d="M35 64 L85 64" stroke="#1c1917" strokeWidth="3" />
+      </svg>
+    ),
+    'beanie-slouch': (
+      <svg viewBox="0 0 120 120" className={className} aria-hidden="true">
+        <ellipse cx="60" cy="95" rx="42" ry="7" fill="rgba(120,53,15,0.1)" />
+        <path d="M26 72 Q60 15 94 72 Q98 88 60 92 Q22 88 26 72" fill="#6b7280" />
+        <path d="M30 70 Q60 25 90 70" fill="none" stroke="#9ca3af" strokeWidth="2" />
+        <path d="M88 80 Q92 88 88 92" fill="none" stroke="#4b5563" strokeWidth="2" strokeLinecap="round" />
+      </svg>
+    ),
+    'beanie-mini': (
+      <svg viewBox="0 0 120 120" className={className} aria-hidden="true">
+        <ellipse cx="60" cy="95" rx="35" ry="6" fill="rgba(120,53,15,0.1)" />
+        <path d="M32 78 Q60 35 88 78 Q88 92 60 94 Q32 92 32 78" fill="#e63946" />
+        <circle cx="44" cy="62" r="8" fill="#8b5a2b" />
+        <circle cx="76" cy="62" r="8" fill="#8b5a2b" />
+        <circle cx="60" cy="82" r="3" fill="#fef9ef" />
+      </svg>
+    ),
+  };
+
+  return illustrations[style] || illustrations['beanie-red'];
+}
+
+function BearLogo() {
   return (
-    <div className="ripple-logo flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-700 shadow-sm ring-1 ring-blue-500/30">
-      <svg viewBox="0 0 48 48" className="h-9 w-9" fill="none" aria-hidden="true">
-        <path
-          className="ripple-logo-pebble"
-          d="M24 24.7c2.9-.5 4.7-2 4.4-3.8-.3-1.7-2.6-2.7-5.2-2.2-2.9.5-4.7 2.1-4.3 3.8.3 1.7 2.5 2.7 5.1 2.2Z"
-          fill="white"
-        />
-        <path
-          className="ripple-logo-ring ripple-logo-ring-1"
-          d="M15.2 18.4c4.6-5.2 14.8-5.6 18.8-.8 3.3 4 1.8 9.2-3.1 11.8-5.5 2.9-14.7 1.6-18-3.1-1.8-2.6-1.1-5.4 2.3-7.9Z"
-          stroke="white"
-          strokeWidth="2.1"
-          strokeLinecap="round"
-          opacity="0.72"
-        />
-        <path
-          className="ripple-logo-ring ripple-logo-ring-2"
-          d="M9.2 15.1C17.5 5.5 34.8 6.8 40 16.5c3.8 7.1-.9 15.5-10.8 18.2-9.8 2.6-20.8-1.4-23.1-8.7-1-3.4 0-7.1 3.1-10.9Z"
-          stroke="white"
-          strokeWidth="1.7"
-          strokeLinecap="round"
-          opacity="0.42"
-        />
-        <path
-          className="ripple-logo-ring ripple-logo-ring-3"
-          d="M5.9 24.4c.5 9.3 11 16.4 23 14.5 10.9-1.7 17.8-10.1 14.1-18.3"
-          stroke="white"
-          strokeWidth="1.4"
-          strokeLinecap="round"
-          opacity="0.3"
-        />
+    <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-bear-red shadow-md shadow-bear-red/25">
+      <svg viewBox="0 0 40 40" className="h-7 w-7" aria-hidden="true">
+        <circle cx="12" cy="14" r="5" fill="#8b5a2b" />
+        <circle cx="28" cy="14" r="5" fill="#8b5a2b" />
+        <ellipse cx="20" cy="24" rx="12" ry="11" fill="#fbbf24" />
+        <ellipse cx="20" cy="26" rx="7" ry="5" fill="#fef9ef" />
+        <circle cx="16" cy="22" r="2" fill="#1c1917" />
+        <circle cx="24" cy="22" r="2" fill="#1c1917" />
+        <ellipse cx="20" cy="27" rx="2" ry="1.5" fill="#1c1917" />
       </svg>
     </div>
   );
 }
 
-function EventCard({ event }) {
+function ProductCard({ product, onAddToCart }) {
+  const [selectedColor, setSelectedColor] = useState(product.colors[0]);
+
   return (
-    <article className="overflow-hidden rounded-3xl border border-blue-100 bg-white shadow-sm shadow-blue-950/5 transition hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-950/10">
-      {event.bannerImage ? (
-        <img
-          src={event.bannerImage}
-          alt={`${event.title} event banner`}
-          className="h-44 w-full object-cover object-top"
-          loading="lazy"
-        />
-      ) : (
-        <div className={`flex h-44 items-end bg-gradient-to-br ${event.color} p-6 text-white`}>
-          <div>
-            <span className="text-5xl">{event.icon}</span>
-            <p className="mt-4 text-xs font-bold uppercase tracking-widest text-white/80">{event.type}</p>
-          </div>
-        </div>
-      )}
+    <article className="product-card group">
+      <div className="hat-preview relative h-52 bg-gradient-to-b from-honey-50 to-honey-100">
+        {product.badge && (
+          <span className="absolute left-4 top-4 z-10 rounded-full bg-bear-red px-3 py-1 text-xs font-bold text-white shadow-sm">
+            {product.badge}
+          </span>
+        )}
+        <HatIllustration style={product.hatStyle} className="h-36 w-36 transition duration-300 group-hover:scale-110" />
+      </div>
       <div className="p-6">
-        <p className="text-xs font-bold uppercase tracking-widest text-blue-700">{event.ngo}</p>
-        <h3 className="mt-2 text-xl font-black tracking-tight text-blue-950">{event.title}</h3>
-        <div className="mt-4 space-y-2 text-sm text-slate-600">
-          <p>📅 {event.date}</p>
-          <p>⏰ {event.time}</p>
-          <p>📍 {event.location}</p>
+        <p className="text-xs font-bold uppercase tracking-widest text-forest-600">{product.category}</p>
+        <h3 className="mt-1 font-display text-xl font-bold text-honey-900">{product.name}</h3>
+        <p className="mt-1 text-sm text-honey-700/70">{product.tagline}</p>
+        <div className="mt-3 flex items-center gap-1 text-sm">
+          <span className="text-honey-500">★</span>
+          <span className="font-bold text-honey-800">{product.rating}</span>
+          <span className="text-honey-600/60">({product.reviews})</span>
         </div>
-        <div className="mt-5 flex flex-wrap gap-2">
-          <a
-            href={event.mapUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="rounded-full bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-800 transition hover:bg-blue-100"
-          >
-            🗺️ Google Map
-          </a>
-          <a
-            href={event.whatsappUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="rounded-full bg-cyan-50 px-3 py-1.5 text-xs font-semibold text-cyan-800 transition hover:bg-cyan-100"
-          >
-            WhatsApp Group
-          </a>
+        <div className="mt-4 flex flex-wrap gap-2">
+          {product.colors.map((color) => (
+            <button
+              key={color}
+              type="button"
+              onClick={() => setSelectedColor(color)}
+              className={`rounded-full px-3 py-1 text-xs font-semibold transition ${
+                selectedColor === color
+                  ? 'bg-honey-400 text-honey-900'
+                  : 'bg-honey-100 text-honey-700 hover:bg-honey-200'
+              }`}
+            >
+              {color}
+            </button>
+          ))}
         </div>
-        <div className="mt-6 flex items-center justify-between border-t border-blue-100 pt-5">
-          <span className="rounded-full bg-blue-700 px-3 py-1 text-sm font-bold text-white">
-            +{event.points} points
-          </span>
-          <span className="text-sm font-semibold text-slate-500">
-            {event.capacity}/{event.limit} capacity
-          </span>
+        <div className="mt-6 flex items-center justify-between border-t border-honey-100 pt-5">
+          <span className="font-display text-2xl font-bold text-honey-900">${product.price}</span>
+          <button
+            type="button"
+            onClick={() => onAddToCart(product, selectedColor)}
+            className="btn-bear px-5 py-2 text-sm"
+          >
+            Add to Cart
+          </button>
         </div>
       </div>
     </article>
   );
 }
 
-function LeaderboardTable({ title, subtitle, rows }) {
-  return (
-    <div className="rounded-3xl border border-blue-100 bg-white p-6 shadow-sm shadow-blue-950/5">
-      <h3 className="text-xl font-black text-blue-950">{title}</h3>
-      <p className="mt-1 text-sm text-slate-500">{subtitle}</p>
-      <div className="mt-5 space-y-2">
-        {rows.map(([name, points], index) => (
-          <div key={name} className="flex items-center gap-3 rounded-2xl bg-blue-50/70 p-3">
-            <span
-              className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-sm font-black ${
-                index === 0
-                  ? 'bg-blue-700 text-white'
-                  : index === 1
-                    ? 'bg-blue-200 text-blue-900'
-                    : index === 2
-                      ? 'bg-cyan-100 text-cyan-900'
-                      : 'bg-white text-blue-800 ring-1 ring-blue-100'
-              }`}
-            >
-              #{index + 1}
-            </span>
-            <span className="min-w-0 flex-1 font-semibold text-slate-800">{name}</span>
-          <span className="font-black text-blue-700">{points.toLocaleString()} pts</span>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 export default function App() {
-  const [ripples, setRipples] = useState([]);
-  const [explanationRipples, setExplanationRipples] = useState([]);
-  const [activeStep, setActiveStep] = useState(0);
-  const [expandedNgo, setExpandedNgo] = useState(null);
-  const [volunteerProfile, setVolunteerProfile] = useState(null);
-  const [loginEmail, setLoginEmail] = useState('');
-  const [showLoginModal, setShowLoginModal] = useState(false);
-  const [showProfileModal, setShowProfileModal] = useState(false);
-  const [coffeeVoucher, setCoffeeVoucher] = useState(null);
-  const [sponsorForm, setSponsorForm] = useState({
-    businessName: '',
-    contactPerson: '',
-    email: '',
-    rewardType: 'Voucher',
-  });
-  const lastRippleAt = useRef(0);
-  const lastExplanationRippleAt = useRef(0);
-  const currentStep = HOW_IT_WORKS_STEPS[activeStep];
+  const [cart, setCart] = useState([]);
+  const [showCart, setShowCart] = useState(false);
+  const [filter, setFilter] = useState('All');
+  const [addedToast, setAddedToast] = useState(null);
 
-  const createPointerRipple = (event) => {
-    const rect = event.currentTarget.getBoundingClientRect();
-    const width = 90 + Math.round(Math.random() * 110);
-    const height = width * (0.55 + Math.random() * 0.65);
-    return {
-      id: `${event.timeStamp}-${event.clientX}-${event.clientY}`,
-      x: event.clientX - rect.left,
-      y: event.clientY - rect.top,
-      width,
-      height,
-      borderRadius: `${38 + Math.round(Math.random() * 28)}% ${45 + Math.round(Math.random() * 35)}% ${
-        35 + Math.round(Math.random() * 30)
-      }% ${50 + Math.round(Math.random() * 25)}%`,
-      borderWidth: 1 + Math.round(Math.random() * 2),
-      rotation: Math.round(Math.random() * 180),
-      duration: 2.2 + Math.random() * 0.8,
-    };
-  };
+  const categories = ['All', ...new Set(PRODUCTS.map((p) => p.category))];
 
-  const handleHeroPointerMove = (event) => {
-    if (event.timeStamp - lastRippleAt.current < 120) return;
-    lastRippleAt.current = event.timeStamp;
-    const ripple = createPointerRipple(event);
-    setRipples((current) => [...current.slice(-10), ripple]);
-  };
+  const filteredProducts = useMemo(() => {
+    if (filter === 'All') return PRODUCTS;
+    return PRODUCTS.filter((p) => p.category === filter);
+  }, [filter]);
 
-  const handleExplanationPointerMove = (event) => {
-    if (event.timeStamp - lastExplanationRippleAt.current < 120) return;
-    lastExplanationRippleAt.current = event.timeStamp;
-    const ripple = createPointerRipple(event);
-    setExplanationRipples((current) => [...current.slice(-10), ripple]);
-  };
+  const cartTotal = useMemo(
+    () => cart.reduce((sum, item) => sum + item.price * item.qty, 0),
+    [cart],
+  );
 
-  const removeRipple = (id) => {
-    setRipples((current) => current.filter((ripple) => ripple.id !== id));
-  };
+  const cartCount = useMemo(() => cart.reduce((sum, item) => sum + item.qty, 0), [cart]);
 
-  const removeExplanationRipple = (id) => {
-    setExplanationRipples((current) => current.filter((ripple) => ripple.id !== id));
-  };
-
-  const goToPreviousStep = () => {
-    setActiveStep((current) => (current === 0 ? HOW_IT_WORKS_STEPS.length - 1 : current - 1));
-  };
-
-  const goToNextStep = () => {
-    setActiveStep((current) => (current + 1) % HOW_IT_WORKS_STEPS.length);
-  };
-
-  const handleVolunteerLogin = (event) => {
-    event.preventDefault();
-    const randomName = VOLUNTEER_NAMES[Math.floor(Math.random() * VOLUNTEER_NAMES.length)];
-    const randomHours = 4 + Math.floor(Math.random() * 18);
-
-    setVolunteerProfile({
-      name: randomName,
-      email: loginEmail || 'volunteer@rippleeffect.hk',
-      hoursVolunteered: randomHours,
-      drops: 3,
-      purchases: [],
-    });
-    setShowLoginModal(false);
-    setLoginEmail('');
-  };
-
-  const handleLogout = () => {
-    setVolunteerProfile(null);
-    setShowProfileModal(false);
-  };
-
-  const handleRedeemVoucher = (voucher) => {
-    if (!volunteerProfile) {
-      setShowLoginModal(true);
-      return;
-    }
-
-    if (volunteerProfile.drops < voucher.cost) {
-      window.alert(`Not enough Drops yet. You need ${voucher.cost - volunteerProfile.drops} more Drops.`);
-      return;
-    }
-
-    setVolunteerProfile((profile) => ({
-      ...profile,
-      drops: profile.drops - voucher.cost,
-      purchases: [
+  const addToCart = (product, color) => {
+    setCart((current) => {
+      const existing = current.find((item) => item.id === product.id && item.color === color);
+      if (existing) {
+        return current.map((item) =>
+          item.id === product.id && item.color === color ? { ...item, qty: item.qty + 1 } : item,
+        );
+      }
+      return [
+        ...current,
         {
-          item: voucher.voucher,
-          sponsor: voucher.sponsor,
-          cost: voucher.cost,
+          id: product.id,
+          name: product.name,
+          price: product.price,
+          color,
+          hatStyle: product.hatStyle,
+          qty: 1,
         },
-        ...profile.purchases,
-      ],
-    }));
-
-    if (voucher.sponsor === 'Fineprint' && voucher.voucher === 'Coffee Voucher') {
-      setCoffeeVoucher({
-        code: `RIPPLE-${Math.floor(1000 + Math.random() * 9000)}`,
-        sponsor: voucher.sponsor,
-        voucher: voucher.voucher,
-      });
-      return;
-    }
-
-    setShowProfileModal(true);
+      ];
+    });
+    setAddedToast(`${product.name} added!`);
+    setTimeout(() => setAddedToast(null), 2500);
   };
 
-  const handleSponsorFormSubmit = (event) => {
-    event.preventDefault();
-    window.alert('Thanks! Our sponsor team will contact you shortly.');
-    setSponsorForm({
-      businessName: '',
-      contactPerson: '',
-      email: '',
-      rewardType: 'Voucher',
-    });
+  const updateQty = (index, delta) => {
+    setCart((current) =>
+      current
+        .map((item, i) => (i === index ? { ...item, qty: item.qty + delta } : item))
+        .filter((item) => item.qty > 0),
+    );
+  };
+
+  const removeFromCart = (index) => {
+    setCart((current) => current.filter((_, i) => i !== index));
   };
 
   return (
-    <div className="min-h-screen bg-blue-50 font-sans text-slate-900 selection:bg-cyan-200">
-      <nav className="sticky top-0 z-50 border-b border-blue-100 bg-white/90 backdrop-blur-xl">
-        <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-4 sm:px-6">
+    <div className="min-h-screen honey-pattern font-sans text-honey-900 selection:bg-honey-200">
+      {addedToast && (
+        <div className="fixed bottom-6 left-1/2 z-[70] -translate-x-1/2 animate-bounce-gentle rounded-full bg-forest-700 px-6 py-3 font-display font-semibold text-white shadow-xl">
+          🐻 {addedToast}
+        </div>
+      )}
+
+      <nav className="sticky top-0 z-50 border-b-2 border-honey-200/80 bg-bear-cream/90 backdrop-blur-xl">
+        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6">
           <button
             type="button"
             onClick={() => scrollToSection('home')}
             className="flex items-center gap-3 transition hover:opacity-80"
           >
-            <RippleLogo />
-            <span className="text-lg font-black tracking-tight sm:text-xl">
-              The Ripple <span className="text-blue-700">Effect</span>
-            </span>
+            <BearLogo />
+            <div className="text-left">
+              <span className="block font-display text-lg font-bold leading-tight text-honey-900 sm:text-xl">
+                Hundred Acre Hats
+              </span>
+              <span className="hidden text-xs font-semibold text-honey-600 sm:block">Cozy bear hats since forever</span>
+            </div>
           </button>
 
           <div className="hidden items-center gap-1 md:flex">
@@ -635,828 +423,419 @@ export default function App() {
                 key={id}
                 type="button"
                 onClick={() => scrollToSection(id)}
-                className="rounded-full px-4 py-2 text-sm font-semibold text-blue-800/75 transition hover:bg-blue-50 hover:text-blue-950"
+                className="rounded-full px-4 py-2 font-display text-sm font-semibold text-honey-800 transition hover:bg-honey-100"
               >
                 {label}
               </button>
             ))}
           </div>
 
-          {volunteerProfile ? (
-            <button
-              type="button"
-              onClick={() => setShowProfileModal(true)}
-              className="rounded-full bg-blue-700 px-4 py-2 text-sm font-bold text-white transition hover:bg-blue-800"
-            >
-              Profile · {volunteerProfile.drops} Drops
-            </button>
-          ) : (
-            <button
-              type="button"
-              onClick={() => setShowLoginModal(true)}
-              className="rounded-full bg-blue-700 px-4 py-2 text-sm font-bold text-white transition hover:bg-blue-800"
-            >
-              Login / Signup
-            </button>
-          )}
+          <button
+            type="button"
+            onClick={() => setShowCart(true)}
+            className="relative flex items-center gap-2 rounded-full bg-honey-400 px-4 py-2.5 font-display text-sm font-bold text-honey-900 shadow-md transition hover:bg-honey-300"
+          >
+            <span>🛒</span>
+            <span className="hidden sm:inline">Cart</span>
+            {cartCount > 0 && (
+              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-bear-red text-xs font-bold text-white">
+                {cartCount}
+              </span>
+            )}
+          </button>
         </div>
       </nav>
 
-      <header
-        id="home"
-        className="relative overflow-hidden"
-        onPointerMove={handleHeroPointerMove}
-        style={{ backgroundColor: '#1d4ed8' }}
-      >
-        <div className="pointer-events-none absolute inset-0">
-          {ripples.map((ripple) => (
-            <span
-              key={ripple.id}
-              className="cursor-ripple"
-              onAnimationEnd={() => removeRipple(ripple.id)}
-              style={{
-                left: ripple.x,
-                top: ripple.y,
-                width: ripple.width,
-                height: ripple.height,
-                borderRadius: ripple.borderRadius,
-                borderWidth: ripple.borderWidth,
-                animationDuration: `${ripple.duration}s`,
-                '--ripple-rotation': `${ripple.rotation}deg`,
-              }}
-            />
-          ))}
+      <header id="home" className="relative overflow-hidden">
+        <div className="forest-gradient absolute inset-0 opacity-95" />
+        <div className="absolute inset-0 opacity-20">
+          <div className="absolute left-[10%] top-[20%] text-6xl animate-float">🌳</div>
+          <div className="absolute right-[15%] top-[30%] text-5xl animate-float-delayed">🍯</div>
+          <div className="absolute bottom-[25%] left-[20%] text-4xl animate-float">🐝</div>
+          <div className="absolute bottom-[30%] right-[25%] text-5xl animate-float-delayed">🌻</div>
         </div>
-        <div className="relative mx-auto flex min-h-[680px] max-w-7xl items-center px-6 py-24">
-          <div className="mx-auto max-w-5xl text-center">
-            <blockquote
-              className="text-4xl font-black leading-tight tracking-tight sm:text-5xl lg:text-6xl"
-              style={{ color: '#ffffff' }}
+
+        <div className="relative mx-auto flex min-h-[620px] max-w-7xl flex-col items-center justify-center px-6 py-20 text-center">
+          <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-2 text-sm font-bold text-honey-100 backdrop-blur-sm">
+            🐻 Handcrafted with honey & heart
+          </span>
+          <h1 className="mt-8 max-w-4xl font-display text-5xl font-bold leading-tight text-white text-shadow-soft sm:text-6xl lg:text-7xl">
+            Bear Hats for Every Adventure
+          </h1>
+          <p className="mx-auto mt-6 max-w-2xl text-lg font-medium leading-relaxed text-honey-100/90">
+            From cozy beanies with floppy ears to sunny-day bucket hats — discover hats inspired by
+            the warmest corner of the hundred acre wood.
+          </p>
+          <div className="mt-10 flex flex-wrap justify-center gap-4">
+            <button type="button" onClick={() => scrollToSection('shop')} className="btn-honey">
+              Shop All Hats
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollToSection('story')}
+              className="rounded-full border-2 border-white/40 bg-white/10 px-6 py-3 font-display font-semibold text-white backdrop-blur-sm transition hover:bg-white/20"
             >
-              One Platform. Every NGO. Real Impact. Rewarded.
-            </blockquote>
+              Our Story
+            </button>
+          </div>
+
+          <div className="mt-16 flex animate-float items-end justify-center gap-6">
+            <HatIllustration style="beanie-red" className="h-28 w-28 drop-shadow-lg" />
+            <HatIllustration style="bucket-honey" className="h-32 w-32 drop-shadow-xl" />
+            <HatIllustration style="beanie-fluffy" className="h-28 w-28 drop-shadow-lg" />
           </div>
         </div>
+
+        <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-bear-cream to-transparent" />
       </header>
 
       <main>
-        <section id="explanation" className="scroll-mt-20 border-b border-blue-100 bg-blue-50 px-4 py-20 sm:px-6">
-          <div className="mx-auto max-w-7xl">
-            <div className="mx-auto max-w-4xl text-center">
-              <p className="text-sm font-bold uppercase tracking-[0.25em] text-blue-700">How It Works</p>
-              <h2 className="mt-4 text-4xl font-black tracking-tight text-blue-950 sm:text-5xl">
-                “Just as ripples spread out when a single pebble is dropped into water, the actions of
-                individuals can have far-reaching effects.”
-              </h2>
-              <p className="mx-auto mt-5 max-w-2xl text-lg font-black uppercase tracking-[0.22em] text-blue-700/80">
-                Dalai Lama
-              </p>
-            </div>
-
-            <div
-              className="relative mt-14 overflow-hidden rounded-[2rem] bg-gradient-to-br from-blue-900 via-blue-800 to-blue-700 p-6 shadow-2xl shadow-blue-950/20 sm:p-10"
-              onPointerMove={handleExplanationPointerMove}
-            >
-              <div className="pointer-events-none absolute inset-0">
-                {explanationRipples.map((ripple) => (
-                  <span
-                    key={ripple.id}
-                    className="cursor-ripple"
-                    onAnimationEnd={() => removeExplanationRipple(ripple.id)}
-                    style={{
-                      left: ripple.x,
-                      top: ripple.y,
-                      width: ripple.width,
-                      height: ripple.height,
-                      borderRadius: ripple.borderRadius,
-                      borderWidth: ripple.borderWidth,
-                      animationDuration: `${ripple.duration}s`,
-                      '--ripple-rotation': `${ripple.rotation}deg`,
-                    }}
-                  />
-                ))}
-              </div>
-              <div className="mx-auto max-w-4xl text-center text-white">
-                <span className="inline-flex rounded-full bg-white px-4 py-2 text-sm font-black text-blue-800 shadow-sm">
-                  How it works
-                </span>
-                <h3 className="mt-7 text-4xl font-black tracking-tight sm:text-5xl">
-                  3 easy steps to create a ripple
-                </h3>
-                <p className="mx-auto mt-5 max-w-2xl text-base font-medium leading-relaxed text-blue-50/85">
-                  Pick a verified event, give your time, then turn your impact into Drops and rewards.
-                </p>
-              </div>
-
-              <div className="mx-auto mt-12 max-w-3xl">
-                <article className="relative overflow-hidden rounded-3xl border border-white/15 bg-white/15 p-6 text-white shadow-xl shadow-blue-950/10 backdrop-blur-md sm:p-8">
-                  <div className="flex items-start justify-between gap-4">
-                    <div>
-                      <p className="text-sm font-black uppercase tracking-[0.24em] text-blue-100">
-                        Step {currentStep.number} / {HOW_IT_WORKS_STEPS.length}
-                      </p>
-                      <h4 className="mt-3 text-3xl font-black tracking-tight sm:text-4xl">
-                        {currentStep.title}
-                      </h4>
-                      <p className="mt-4 max-w-xl text-base leading-relaxed text-blue-50/85">
-                        {currentStep.copy}
-                      </p>
-                    </div>
-                    {!currentStep.slideImage && (
-                      <span className="hidden h-16 w-16 shrink-0 items-center justify-center rounded-3xl bg-white/15 text-4xl sm:flex">
-                        {currentStep.icon}
-                      </span>
-                    )}
-                  </div>
-
-                  <div className="relative mt-10 min-h-72">
-                    {currentStep.slideImage ? (
-                      <div className="absolute -left-1 top-6 h-52 w-52 overflow-hidden rounded-3xl border border-white/20 bg-white/10 shadow-md">
-                        <img
-                          src={currentStep.slideImage}
-                          alt={`${currentStep.title} detail illustration`}
-                          className="h-full w-full object-cover"
-                          loading="lazy"
-                        />
-                      </div>
-                    ) : (
-                      <div className="absolute left-0 top-4 flex h-24 w-24 items-center justify-center rounded-3xl bg-white/15 text-5xl">
-                        {currentStep.icon}
-                      </div>
-                    )}
-                    <div className="absolute left-28 top-32 w-[72%] rotate-[-3deg] rounded-3xl bg-white p-4 text-blue-950 shadow-2xl sm:left-52 sm:top-24 sm:w-[54%] sm:p-5">
-                      {currentStep.mockup.map((item, index) => (
-                        <div
-                          key={item}
-                          className={`flex items-center gap-3 border-blue-50 py-3 text-base font-black ${
-                            index < currentStep.mockup.length - 1 ? 'border-b' : ''
-                          }`}
-                        >
-                          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-100 text-sm text-blue-700">
-                            {index + 1}
-                          </span>
-                          {item}
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </article>
-
-                <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
-                  <div className="flex gap-2">
-                    {HOW_IT_WORKS_STEPS.map((step, index) => (
-                      <button
-                        key={step.title}
-                        type="button"
-                        onClick={() => setActiveStep(index)}
-                        aria-label={`Go to ${step.title}`}
-                        className={`h-2.5 rounded-full transition-all ${
-                          activeStep === index ? 'w-10 bg-white' : 'w-2.5 bg-white/35 hover:bg-white/60'
-                        }`}
-                      />
-                    ))}
-                  </div>
-                  <div className="flex gap-3">
-                    <button
-                      type="button"
-                      onClick={goToPreviousStep}
-                      className="rounded-full border border-white/25 px-5 py-3 text-sm font-black text-white transition hover:bg-white/10"
-                    >
-                      ← Previous
-                    </button>
-                    <button
-                      type="button"
-                      onClick={goToNextStep}
-                      className="rounded-full bg-white px-5 py-3 text-sm font-black text-blue-800 transition hover:bg-blue-50"
-                    >
-                      Next →
-                    </button>
-                  </div>
+        <section className="border-b border-honey-200 bg-white px-4 py-12 sm:px-6">
+          <div className="mx-auto grid max-w-7xl gap-6 sm:grid-cols-3">
+            {[
+              { icon: '🧶', title: 'Premium Materials', text: 'Soft merino wool, organic cotton, and plush fleece.' },
+              { icon: '🚚', title: 'Free Shipping', text: 'On all orders over $50 — delivered with a honey stick.' },
+              { icon: '💛', title: 'Happiness Guarantee', text: 'Not cozy enough? Full refund within 30 days.' },
+            ].map((item) => (
+              <div key={item.title} className="flex items-start gap-4 rounded-2xl bg-honey-50 p-5">
+                <span className="text-3xl">{item.icon}</span>
+                <div>
+                  <h3 className="font-display font-bold text-honey-900">{item.title}</h3>
+                  <p className="mt-1 text-sm text-honey-700/70">{item.text}</p>
                 </div>
               </div>
-            </div>
+            ))}
           </div>
         </section>
 
-        <section id="events" className="scroll-mt-20 bg-white px-4 py-20 sm:px-6">
+        <section id="shop" className="scroll-mt-24 px-4 py-20 sm:px-6">
           <div className="mx-auto max-w-7xl">
-            <div className="mb-12 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+            <div className="mb-12 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
               <div>
-                <p className="text-sm font-bold uppercase tracking-[0.25em] text-blue-700">Upcoming Events</p>
-                <h2 className="mt-3 text-4xl font-black tracking-tight text-blue-950">
-                  Join a cause and earn points
+                <p className="section-label">The Shop</p>
+                <h2 className="mt-3 font-display text-4xl font-bold text-honey-900 sm:text-5xl">
+                  Find Your Perfect Hat
                 </h2>
+                <p className="mt-4 max-w-xl text-honey-700/70">
+                  Every hat is designed with bear-level coziness. Pick your style, choose your color,
+                  and get ready for your next adventure.
+                </p>
               </div>
-              <p className="max-w-xl text-blue-950/60">
-                Each verified NGO event shows the date, time, location, map link, WhatsApp group, point
-                value, and capacity so users know exactly what they are joining.
-              </p>
-            </div>
-
-            <div className="grid gap-7 lg:grid-cols-3">
-              {EVENTS.map((event) => (
-                <EventCard key={event.id} event={event} />
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section id="ngos" className="scroll-mt-20 border-y border-blue-100 bg-blue-50 px-4 py-20 sm:px-6">
-          <div className="mx-auto max-w-7xl">
-            <div className="mb-12 text-center">
-              <p className="text-sm font-bold uppercase tracking-[0.25em] text-blue-700">Verified NGOs</p>
-              <h2 className="mt-3 text-4xl font-black tracking-tight text-blue-950">
-                Organisations that issue Kindness Points
-              </h2>
-              <p className="mx-auto mt-4 max-w-2xl text-blue-950/60">
-                Only verified organisations can publish events and confirm attendance, protecting the
-                value of every Kindness Point earned.
-              </p>
-            </div>
-
-            <div className="grid gap-7 lg:grid-cols-3">
-              {NGOS.map((ngo) => (
-                <article
-                  key={ngo.name}
-                  className="overflow-hidden rounded-3xl border border-blue-100 bg-white shadow-sm shadow-blue-950/5"
-                >
-                  {ngo.coverPhoto ? (
-                    <img
-                      src={ngo.coverPhoto}
-                      alt={`${ngo.name} cover`}
-                      className="h-56 w-full object-cover"
-                      loading="lazy"
-                    />
-                  ) : (
-                    <div className={`flex h-56 items-center justify-center bg-gradient-to-br ${ngo.color}`}>
-                      <div className="flex h-32 w-32 items-center justify-center rounded-full bg-white/20 text-6xl backdrop-blur-sm">
-                        {ngo.icon}
-                      </div>
-                    </div>
-                  )}
-                  <div className="p-7">
-                    <p className="text-xs font-bold uppercase tracking-widest text-blue-700">{ngo.category}</p>
-                    <h3 className="mt-2 text-2xl font-black text-blue-950">{ngo.name}</h3>
-                    <p className="mt-4 leading-relaxed text-blue-950/65">{ngo.description}</p>
-                    <span className="mt-6 inline-flex rounded-full bg-blue-100 px-3 py-1 text-sm font-bold text-blue-800">
-                      Verified to issue points
-                    </span>
-                    <div className="mt-5 flex justify-end">
-                      <button
-                        type="button"
-                        onClick={() => setExpandedNgo((current) => (current === ngo.name ? null : ngo.name))}
-                        className="text-sm font-black text-blue-700 transition hover:text-blue-900 hover:underline"
-                        aria-expanded={expandedNgo === ngo.name}
-                      >
-                        {expandedNgo === ngo.name ? 'Show less ↑' : 'Learn more →'}
-                      </button>
-                    </div>
-
-                    {expandedNgo === ngo.name && (
-                      <div className="mt-6 border-t border-blue-100 pt-6">
-                        <p className="text-sm font-black uppercase tracking-[0.2em] text-blue-700">
-                          Impact
-                        </p>
-                        <p className="mt-2 text-sm font-semibold leading-relaxed text-blue-950/75">
-                          {ngo.impact}
-                        </p>
-                        <p className="mt-4 text-sm leading-relaxed text-blue-950/65">{ngo.details}</p>
-
-                        <div className="mt-5 grid gap-3">
-                          {ngo.photos
-                            .filter((photo) => {
-                              if (!ngo.coverPhoto) return true;
-                              const imagePhoto = typeof photo === 'object' && photo !== null ? photo : null;
-                              return imagePhoto?.src !== ngo.coverPhoto;
-                            })
-                            .map((photo, index) => {
-                            const imagePhoto = typeof photo === 'object' && photo !== null ? photo : null;
-
-                            if (imagePhoto?.src) {
-                              return (
-                                <div
-                                  key={imagePhoto.src}
-                                  className="overflow-hidden rounded-2xl border border-blue-100 bg-blue-50 shadow-sm"
-                                >
-                                  <img
-                                    src={imagePhoto.src}
-                                    alt={imagePhoto.alt || `${ngo.name} photo ${index + 1}`}
-                                    className="h-48 w-full object-cover"
-                                    loading="lazy"
-                                  />
-                                </div>
-                              );
-                            }
-
-                            return (
-                              <div
-                                key={`${ngo.name}-placeholder-${index}`}
-                                className={`flex min-h-24 items-end rounded-2xl bg-gradient-to-br ${ngo.color} p-4 text-white shadow-sm`}
-                              >
-                                <div>
-                                  <span className="text-2xl">{ngo.icon}</span>
-                                  <p className="mt-2 text-sm font-black">{photo}</p>
-                                  <p className="text-xs font-medium text-white/75">
-                                    Placeholder photo {index + 1}
-                                  </p>
-                                </div>
-                              </div>
-                            );
-                          })}
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section id="marketplace" className="scroll-mt-20 bg-white px-4 py-20 sm:px-6">
-          <div className="mx-auto max-w-7xl">
-            <div className="mb-12 text-center">
-              <p className="text-sm font-bold uppercase tracking-[0.25em] text-blue-700">Sponsor Marketplace</p>
-              <h2 className="mt-3 text-4xl font-black tracking-tight text-blue-950">
-                Spend hard-earned points on sponsor vouchers
-              </h2>
-              <p className="mx-auto mt-4 max-w-2xl text-blue-950/60">
-                Sponsors issue vouchers for products and services. Users redeem them with Kindness
-                Points earned through verified volunteering.
-              </p>
-            </div>
-
-            <div className="grid gap-7 md:grid-cols-3">
-              {VOUCHERS.map((voucher) => (
-                <article
-                  key={voucher.voucher}
-                  className={`rounded-3xl border ${voucher.border} bg-gradient-to-b ${voucher.color} p-7 shadow-sm shadow-blue-950/5 transition hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-950/10`}
-                >
-                  <p className="text-xs font-bold uppercase tracking-widest text-blue-700">{voucher.sponsor}</p>
-                  <h3 className="mt-3 text-2xl font-black text-blue-950">{voucher.voucher}</h3>
-                  <p className="mt-3 min-h-14 text-blue-950/65">{voucher.description}</p>
-                  <div className="mt-8 flex items-center justify-between border-t border-blue-100 pt-5">
-                    <span className="text-xl font-black text-blue-800">{voucher.cost} Drops</span>
-                    <button
-                      type="button"
-                      onClick={() => handleRedeemVoucher(voucher)}
-                      className="rounded-full bg-blue-700 px-5 py-2 text-sm font-black text-white shadow-sm transition hover:bg-blue-800"
-                    >
-                      Redeem
-                    </button>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section id="sponsors" className="scroll-mt-20 border-t border-blue-100 bg-blue-50">
-          <div className="relative overflow-hidden border-b border-blue-200/70 bg-gradient-to-br from-blue-900 via-blue-800 to-blue-700 px-4 py-20 text-white sm:px-6">
-            <img
-              src="/kind-kitchen-1.png"
-              alt=""
-              className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-20"
-              loading="lazy"
-            />
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-blue-950/85 via-blue-900/70 to-blue-800/65" />
-            <div className="relative mx-auto max-w-7xl">
-              <p className="text-sm font-black uppercase tracking-[0.22em] text-blue-100">Sponsor with purpose</p>
-              <h2 className="mt-4 max-w-4xl text-4xl font-black leading-tight tracking-tight sm:text-5xl">
-                Support Hong Kong&apos;s NGOs. Get Real Marketing &amp; Foot Traffic.
-              </h2>
-              <p className="mt-6 max-w-3xl text-lg font-medium text-blue-50/90">
-                Sponsor rewards for volunteers and watch your brand grow with purpose.
-              </p>
-              <div className="mt-8 flex flex-wrap gap-4">
-                <button
-                  type="button"
-                  onClick={() => scrollToSection('sponsor-signup')}
-                  className="rounded-full bg-white px-6 py-3 text-sm font-black text-blue-800 transition hover:bg-blue-50"
-                >
-                  Become a Sponsor - It&apos;s Free
-                </button>
-                <button
-                  type="button"
-                  onClick={() => scrollToSection('sponsor-flow')}
-                  className="rounded-full border border-white/40 bg-white/10 px-6 py-3 text-sm font-black text-white transition hover:bg-white/20"
-                >
-                  See How It Works
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
-            <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-              {SPONSOR_BENEFITS.map((benefit) => (
-                <article
-                  key={benefit.title}
-                  className="rounded-3xl border border-blue-100 bg-white p-6 shadow-sm shadow-blue-950/5"
-                >
-                  {benefit.iconImage ? (
-                    <img
-                      src={benefit.iconImage}
-                      alt={`${benefit.title} icon`}
-                      className="h-16 w-16 rounded-2xl object-cover"
-                      loading="lazy"
-                    />
-                  ) : (
-                    <span className="text-3xl">{benefit.icon}</span>
-                  )}
-                  <h3 className="mt-4 text-xl font-black text-blue-950">{benefit.title}</h3>
-                  <p className="mt-3 leading-relaxed text-blue-950/65">{benefit.copy}</p>
-                </article>
-              ))}
-            </div>
-
-            <div id="sponsor-flow" className="mt-16 rounded-[2rem] border border-blue-100 bg-white p-6 shadow-sm shadow-blue-950/5 sm:p-10">
-              <div className="text-center">
-                <p className="text-sm font-black uppercase tracking-[0.22em] text-blue-700">How it works</p>
-                <h3 className="mt-3 text-3xl font-black tracking-tight text-blue-950 sm:text-4xl">
-                  Launch your sponsorship in four simple steps
-                </h3>
-              </div>
-              <div className="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-                {SPONSOR_STEPS.map((step, index) => (
-                  <article
-                    key={step.title}
-                    className="rounded-3xl border border-blue-100 bg-gradient-to-b from-white to-blue-50 p-5"
+              <div className="flex flex-wrap gap-2">
+                {categories.map((cat) => (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setFilter(cat)}
+                    className={`rounded-full px-4 py-2 font-display text-sm font-semibold transition ${
+                      filter === cat
+                        ? 'bg-bear-red text-white shadow-md'
+                        : 'bg-honey-100 text-honey-800 hover:bg-honey-200'
+                    }`}
                   >
-                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-blue-700 text-sm font-black text-white">
-                      {index + 1}
-                    </span>
-                    <h4 className="mt-4 text-xl font-black text-blue-950">{step.title}</h4>
-                    <p className="mt-2 text-sm leading-relaxed text-blue-950/65">{step.copy}</p>
-                  </article>
+                    {cat}
+                  </button>
                 ))}
               </div>
             </div>
 
-            <div className="mt-16">
-              <article className="rounded-3xl border border-blue-100 bg-white p-7 shadow-sm shadow-blue-950/5">
-                <p className="text-xs font-black uppercase tracking-[0.2em] text-blue-700">Local business spotlight</p>
-                <h4 className="mt-3 text-2xl font-black text-blue-950">Perfect for cafes, gyms, and shops</h4>
-                <div className="mt-6 space-y-3">
-                  {LOCAL_SPONSORS.map((sponsor) => (
-                    <div
-                      key={sponsor.name}
-                      className="rounded-2xl border border-blue-700/40 bg-gradient-to-br from-blue-900 via-blue-800 to-blue-700 p-5 text-white shadow-md shadow-blue-950/20"
-                    >
-                      <p className="text-sm font-black uppercase tracking-widest text-blue-100">{sponsor.name}</p>
-                      <p className="mt-2 text-base font-semibold leading-relaxed text-blue-50">
-                        “{sponsor.quote}”
-                      </p>
+            <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              {filteredProducts.map((product) => (
+                <ProductCard key={product.id} product={product} onAddToCart={addToCart} />
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="collections" className="scroll-mt-24 border-y border-honey-200 bg-honey-50 px-4 py-20 sm:px-6">
+          <div className="mx-auto max-w-7xl">
+            <div className="text-center">
+              <p className="section-label">Collections</p>
+              <h2 className="mt-3 font-display text-4xl font-bold text-honey-900 sm:text-5xl">
+                Curated for Every Mood
+              </h2>
+            </div>
+            <div className="mt-14 grid gap-8 md:grid-cols-3">
+              {COLLECTIONS.map((collection) => (
+                <article
+                  key={collection.title}
+                  className={`group relative overflow-hidden rounded-3xl bg-gradient-to-br ${collection.gradient} p-8 text-white shadow-xl transition hover:-translate-y-1 hover:shadow-2xl`}
+                >
+                  <span className="text-5xl">{collection.icon}</span>
+                  <h3 className="mt-6 font-display text-2xl font-bold">{collection.title}</h3>
+                  <p className="mt-3 leading-relaxed text-white/85">{collection.copy}</p>
+                  <p className="mt-6 text-sm font-bold uppercase tracking-widest text-white/70">
+                    {collection.count} hats
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => scrollToSection('shop')}
+                    className="mt-6 rounded-full bg-white/20 px-5 py-2 font-display text-sm font-bold backdrop-blur-sm transition group-hover:bg-white/30"
+                  >
+                    Browse →
+                  </button>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="story" className="scroll-mt-24 px-4 py-20 sm:px-6">
+          <div className="mx-auto max-w-7xl">
+            <div className="grid items-center gap-12 lg:grid-cols-2">
+              <div className="relative">
+                <div className="overflow-hidden rounded-[2rem] border-4 border-honey-200 bg-honey-100 p-8 shadow-xl">
+                  <div className="flex items-center justify-center gap-4">
+                    <HatIllustration style="beanie-red" className="h-32 w-32 animate-float" />
+                    <div className="text-6xl animate-honey-drip">🍯</div>
+                    <HatIllustration style="beanie-fluffy" className="h-32 w-32 animate-float-delayed" />
+                  </div>
+                  <div className="mt-6 rounded-2xl bg-white/80 p-6 text-center backdrop-blur-sm">
+                    <p className="font-display text-lg font-bold italic text-honey-800">
+                      &ldquo;Sometimes the smallest hat takes up the most room in your heart.&rdquo;
+                    </p>
+                  </div>
+                </div>
+                <div className="absolute -bottom-4 -right-4 rounded-2xl bg-bear-red px-6 py-4 font-display font-bold text-white shadow-lg">
+                  Est. in the Hundred Acre Wood 🌲
+                </div>
+              </div>
+
+              <div>
+                <p className="section-label">Our Story</p>
+                <h2 className="mt-3 font-display text-4xl font-bold text-honey-900 sm:text-5xl">
+                  Born in a Sunny Clearing
+                </h2>
+                <div className="mt-6 space-y-4 leading-relaxed text-honey-800/80">
+                  <p>
+                    Hundred Acre Hats started with a simple idea: everyone deserves a hat that feels
+                    like a warm hug from a friendly bear. What began as hand-knit beanies for forest
+                    friends has grown into a beloved shop serving cozy adventurers worldwide.
+                  </p>
+                  <p>
+                    Each hat is still crafted with the same care — soft materials, playful details,
+                    and a sprinkle of honey-sweet charm. Whether you&apos;re exploring the woods or
+                    simply enjoying a blustery day, we&apos;ve got your head covered.
+                  </p>
+                  <p>
+                    We believe in slow fashion, fair wages, and packaging that&apos;s as kind to the
+                    planet as our hats are to your ears.
+                  </p>
+                </div>
+                <div className="mt-8 grid grid-cols-3 gap-4">
+                  {[
+                    { stat: '12K+', label: 'Happy customers' },
+                    { stat: '48', label: 'Hat styles' },
+                    { stat: '100%', label: 'Cozy guarantee' },
+                  ].map((item) => (
+                    <div key={item.label} className="rounded-2xl bg-honey-100 p-4 text-center">
+                      <p className="font-display text-2xl font-bold text-honey-900">{item.stat}</p>
+                      <p className="mt-1 text-xs font-semibold text-honey-600">{item.label}</p>
                     </div>
                   ))}
                 </div>
-                <div className="mt-6 rounded-2xl border border-blue-700/40 bg-gradient-to-br from-blue-900 via-blue-800 to-blue-700 p-5 text-white shadow-md shadow-blue-950/20">
-                  <p className="text-sm font-black uppercase tracking-widest text-blue-100">Fineprint</p>
-                  <p className="mt-2 text-base font-semibold leading-relaxed text-blue-50">
-                    &ldquo;We got 87 new customers in the first month!&rdquo;
-                  </p>
-                </div>
-              </article>
-            </div>
-
-            <div className="mt-16 grid gap-7 lg:grid-cols-3">
-              <article className="rounded-3xl border border-blue-100 bg-white p-7 shadow-sm shadow-blue-950/5 lg:col-span-2">
-                <p className="text-xs font-black uppercase tracking-[0.2em] text-blue-700">Success stories</p>
-                <h4 className="mt-3 text-2xl font-black text-blue-950">Impact you can measure</h4>
-                <div className="mt-6 grid gap-4 sm:grid-cols-3">
-                  <div className="rounded-2xl bg-blue-50 p-5">
-                    <p className="text-sm font-black uppercase tracking-wider text-blue-700">Volunteers engaged</p>
-                    <p className="mt-2 text-3xl font-black text-blue-950">3,420</p>
-                  </div>
-                  <div className="rounded-2xl bg-blue-50 p-5">
-                    <p className="text-sm font-black uppercase tracking-wider text-blue-700">Rewards redeemed</p>
-                    <p className="mt-2 text-3xl font-black text-blue-950">8,960</p>
-                  </div>
-                  <div className="rounded-2xl bg-blue-50 p-5">
-                    <p className="text-sm font-black uppercase tracking-wider text-blue-700">Businesses partnered</p>
-                    <p className="mt-2 text-3xl font-black text-blue-950">126</p>
-                  </div>
-                </div>
-              </article>
-
-              <article className="rounded-3xl border border-blue-100 bg-white p-7 shadow-sm shadow-blue-950/5">
-                <p className="text-xs font-black uppercase tracking-[0.2em] text-blue-700">Partner logos</p>
-                <h4 className="mt-3 text-2xl font-black text-blue-950">Featured partner logos</h4>
-                <div className="mt-6 grid grid-cols-2 gap-3">
-                  <div className="flex h-24 items-center justify-center rounded-xl border border-blue-100 bg-blue-50 p-3">
-                    <img
-                      src="/sponsor-logo-fineprint.png"
-                      alt="Fineprint logo"
-                      className="max-h-full w-full object-contain mix-blend-multiply"
-                      loading="lazy"
-                    />
-                  </div>
-                  <div className="flex h-24 items-center justify-center rounded-xl border border-blue-100 bg-blue-50 p-3">
-                    <img
-                      src="/sponsor-logo-patagonia.png"
-                      alt="Patagonia logo"
-                      className="max-h-full w-full object-contain mix-blend-multiply"
-                      loading="lazy"
-                    />
-                  </div>
-                  <div className="flex h-24 items-center justify-center rounded-xl border border-blue-100 bg-blue-50 p-3">
-                    <img
-                      src="/sponsor-logo-just-climb.png"
-                      alt="Just ClimB logo"
-                      className="max-h-full w-full object-contain mix-blend-multiply"
-                      loading="lazy"
-                    />
-                  </div>
-                  <div className="flex h-24 items-center justify-center rounded-xl border border-blue-100 bg-blue-50 p-3">
-                    <img
-                      src="/sponsor-logo-slowood.png"
-                      alt="Slowood logo"
-                      className="max-h-full w-full object-contain mix-blend-multiply"
-                      loading="lazy"
-                    />
-                  </div>
-                </div>
-              </article>
-            </div>
-
-            <div
-              id="sponsor-signup"
-              className="mt-16 rounded-[2rem] bg-gradient-to-br from-blue-800 via-blue-700 to-blue-600 p-7 text-white shadow-xl shadow-blue-950/15 sm:p-10"
-            >
-              <p className="text-sm font-black uppercase tracking-[0.22em] text-blue-100">Start sponsoring today</p>
-              <h4 className="mt-3 text-3xl font-black tracking-tight sm:text-4xl">
-                Become a sponsor with minimal friction
-              </h4>
-              <form onSubmit={handleSponsorFormSubmit} className="mt-8 grid gap-4 md:grid-cols-2">
-                <input
-                  type="text"
-                  required
-                  value={sponsorForm.businessName}
-                  onChange={(event) =>
-                    setSponsorForm((current) => ({ ...current, businessName: event.target.value }))
-                  }
-                  placeholder="Business Name"
-                  className="rounded-2xl border border-white/20 bg-white/10 px-4 py-3 text-sm font-semibold text-white placeholder:text-blue-100 outline-none transition focus:border-white/60 focus:bg-white/20"
-                />
-                <input
-                  type="text"
-                  required
-                  value={sponsorForm.contactPerson}
-                  onChange={(event) =>
-                    setSponsorForm((current) => ({ ...current, contactPerson: event.target.value }))
-                  }
-                  placeholder="Contact Person"
-                  className="rounded-2xl border border-white/20 bg-white/10 px-4 py-3 text-sm font-semibold text-white placeholder:text-blue-100 outline-none transition focus:border-white/60 focus:bg-white/20"
-                />
-                <input
-                  type="email"
-                  required
-                  value={sponsorForm.email}
-                  onChange={(event) =>
-                    setSponsorForm((current) => ({ ...current, email: event.target.value }))
-                  }
-                  placeholder="Email"
-                  className="rounded-2xl border border-white/20 bg-white/10 px-4 py-3 text-sm font-semibold text-white placeholder:text-blue-100 outline-none transition focus:border-white/60 focus:bg-white/20"
-                />
-                <select
-                  value={sponsorForm.rewardType}
-                  onChange={(event) =>
-                    setSponsorForm((current) => ({ ...current, rewardType: event.target.value }))
-                  }
-                  className="rounded-2xl border border-white/20 bg-white/10 px-4 py-3 text-sm font-semibold text-white outline-none transition focus:border-white/60 focus:bg-white/20"
-                >
-                  <option value="Voucher" className="text-blue-950">
-                    Voucher
-                  </option>
-                  <option value="Merchandise" className="text-blue-950">
-                    Merchandise
-                  </option>
-                  <option value="Experience" className="text-blue-950">
-                    Experience
-                  </option>
-                </select>
-                <button
-                  type="submit"
-                  className="md:col-span-2 rounded-full bg-white px-6 py-3 text-sm font-black text-blue-800 transition hover:bg-blue-50"
-                >
-                  Start Sponsoring Today
-                </button>
-              </form>
+              </div>
             </div>
           </div>
         </section>
 
-        <section
-          id="leaderboards"
-          className="scroll-mt-20 border-t border-blue-100 bg-gradient-to-b from-blue-50 to-white px-4 py-20 sm:px-6"
-        >
+        <section id="reviews" className="scroll-mt-24 border-t border-honey-200 bg-white px-4 py-20 sm:px-6">
           <div className="mx-auto max-w-7xl">
-            <div className="mb-12 text-center">
-              <p className="text-sm font-bold uppercase tracking-[0.25em] text-blue-700">Leaderboards</p>
-              <h2 className="mt-3 text-4xl font-black tracking-tight text-blue-950">
-                Celebrate members and sponsors making the biggest ripple
+            <div className="text-center">
+              <p className="section-label">Reviews</p>
+              <h2 className="mt-3 font-display text-4xl font-bold text-honey-900 sm:text-5xl">
+                Loved by Forest Friends
               </h2>
+              <p className="mx-auto mt-4 max-w-xl text-honey-700/70">
+                Thousands of happy adventurers trust Hundred Acre Hats for warmth, quality, and smiles.
+              </p>
             </div>
+            <div className="mt-14 grid gap-6 md:grid-cols-2">
+              {REVIEWS.map((review) => (
+                <article key={review.name} className="rounded-3xl border-2 border-honey-100 bg-honey-50/50 p-7">
+                  <div className="flex gap-1 text-honey-500">
+                    {Array.from({ length: review.stars }).map((_, i) => (
+                      <span key={i}>★</span>
+                    ))}
+                  </div>
+                  <p className="mt-4 leading-relaxed text-honey-800/80">&ldquo;{review.text}&rdquo;</p>
+                  <div className="mt-6 flex items-center justify-between border-t border-honey-200 pt-5">
+                    <div>
+                      <p className="font-display font-bold text-honey-900">{review.name}</p>
+                      <p className="text-sm text-honey-600/70">{review.location}</p>
+                    </div>
+                    <span className="rounded-full bg-honey-200 px-3 py-1 text-xs font-semibold text-honey-800">
+                      {review.product}
+                    </span>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
 
-            <div className="grid gap-7 lg:grid-cols-3">
-              <LeaderboardTable
-                title="All-Time Top Members"
-                subtitle="Lifetime Kindness Points earned"
-                rows={ALL_TIME_MEMBERS}
+        <section className="forest-gradient px-4 py-20 sm:px-6">
+          <div className="mx-auto max-w-3xl text-center">
+            <span className="text-5xl">📬</span>
+            <h2 className="mt-6 font-display text-4xl font-bold text-white sm:text-5xl">
+              Join the Honey Club
+            </h2>
+            <p className="mt-4 text-lg text-honey-100/90">
+              Get 10% off your first order, early access to new hats, and a monthly dose of cozy inspiration.
+            </p>
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                window.alert('Welcome to the Honey Club! Check your inbox for 10% off. 🍯');
+                e.target.reset();
+              }}
+              className="mx-auto mt-8 flex max-w-md flex-col gap-3 sm:flex-row"
+            >
+              <input
+                type="email"
+                required
+                placeholder="you@email.com"
+                className="flex-1 rounded-full border-2 border-white/20 bg-white/10 px-5 py-3 font-semibold text-white placeholder:text-honey-200 outline-none transition focus:border-white/50 focus:bg-white/20"
               />
-              <LeaderboardTable
-                title="Monthly Top Members"
-                subtitle="Top 10 earners this month"
-                rows={MONTHLY_MEMBERS}
-              />
-              <LeaderboardTable
-                title="Top Sponsors"
-                subtitle="Points redeemed with each sponsor"
-                rows={SPONSOR_LEADERS}
-              />
-            </div>
+              <button type="submit" className="btn-honey whitespace-nowrap">
+                Subscribe
+              </button>
+            </form>
           </div>
         </section>
       </main>
 
-      {showLoginModal && (
-        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-blue-950/60 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-md rounded-3xl border border-blue-100 bg-white p-7 shadow-2xl">
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <p className="text-sm font-bold uppercase tracking-[0.22em] text-blue-700">
-                  Volunteer account
-                </p>
-                <h2 className="mt-2 text-2xl font-black text-blue-950">Login / Signup</h2>
+      <footer className="border-t-2 border-honey-200 bg-bear-cream px-4 py-12 sm:px-6">
+        <div className="mx-auto max-w-7xl">
+          <div className="grid gap-10 md:grid-cols-4">
+            <div className="md:col-span-2">
+              <div className="flex items-center gap-3">
+                <BearLogo />
+                <span className="font-display text-xl font-bold text-honey-900">Hundred Acre Hats</span>
               </div>
-              <button
-                type="button"
-                onClick={() => setShowLoginModal(false)}
-                className="text-sm font-black text-blue-700 hover:text-blue-900"
-              >
-                ✕
-              </button>
-            </div>
-            <p className="mt-4 text-sm leading-relaxed text-blue-950/65">
-              Create a demo volunteer profile and start with <strong>3 free Drops</strong> to try the
-              marketplace.
-            </p>
-            <form onSubmit={handleVolunteerLogin} className="mt-6 space-y-4">
-              <input
-                type="email"
-                value={loginEmail}
-                onChange={(event) => setLoginEmail(event.target.value)}
-                placeholder="you@email.com"
-                className="w-full rounded-2xl border border-blue-100 bg-blue-50 px-4 py-3 text-sm font-semibold text-blue-950 outline-none transition focus:border-blue-400 focus:bg-white"
-              />
-              <button
-                type="submit"
-                className="w-full rounded-full bg-blue-700 px-5 py-3 text-sm font-black text-white transition hover:bg-blue-800"
-              >
-                Continue with 3 free Drops
-              </button>
-            </form>
-          </div>
-        </div>
-      )}
-
-      {showProfileModal && volunteerProfile && (
-        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-blue-950/60 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-lg rounded-3xl border border-blue-100 bg-white p-7 shadow-2xl">
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <p className="text-sm font-bold uppercase tracking-[0.22em] text-blue-700">
-                  Volunteer profile
-                </p>
-                <h2 className="mt-2 text-3xl font-black text-blue-950">{volunteerProfile.name}</h2>
-                <p className="mt-1 text-sm text-blue-950/55">{volunteerProfile.email}</p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setShowProfileModal(false)}
-                className="text-sm font-black text-blue-700 hover:text-blue-900"
-              >
-                ✕
-              </button>
-            </div>
-
-            <div className="mt-7 grid gap-3 sm:grid-cols-2">
-              <div className="rounded-2xl bg-blue-50 p-5">
-                <p className="text-xs font-black uppercase tracking-widest text-blue-700">
-                  Hours volunteered
-                </p>
-                <p className="mt-2 text-3xl font-black text-blue-950">
-                  {volunteerProfile.hoursVolunteered}
-                </p>
-              </div>
-              <div className="rounded-2xl bg-blue-700 p-5 text-white">
-                <p className="text-xs font-black uppercase tracking-widest text-blue-100">
-                  Current Drops
-                </p>
-                <p className="mt-2 text-3xl font-black">{volunteerProfile.drops}</p>
-              </div>
-            </div>
-
-            <div className="mt-7">
-              <p className="text-sm font-black uppercase tracking-[0.2em] text-blue-700">
-                Marketplace purchases
-              </p>
-              <div className="mt-3 space-y-2">
-                {volunteerProfile.purchases.length > 0 ? (
-                  volunteerProfile.purchases.map((purchase, index) => (
-                    <div key={`${purchase.item}-${index}`} className="rounded-2xl bg-blue-50 p-4">
-                      <p className="font-black text-blue-950">{purchase.item}</p>
-                      <p className="text-sm text-blue-950/60">
-                        {purchase.sponsor} · {purchase.cost} Drops
-                      </p>
-                    </div>
-                  ))
-                ) : (
-                  <p className="rounded-2xl bg-blue-50 p-4 text-sm font-semibold text-blue-950/60">
-                    No purchases yet. Redeem a marketplace voucher to see it here.
-                  </p>
-                )}
-              </div>
-            </div>
-
-            <button
-              type="button"
-              onClick={handleLogout}
-              className="mt-7 w-full rounded-full border border-blue-200 px-5 py-3 text-sm font-black text-blue-800 transition hover:bg-blue-50"
-            >
-              Logout
-            </button>
-          </div>
-        </div>
-      )}
-
-      {coffeeVoucher && (
-        <div className="fixed inset-0 z-[70] flex items-center justify-center bg-blue-950/70 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-sm overflow-hidden rounded-[2rem] border border-blue-100 bg-white shadow-2xl">
-            <div className="bg-gradient-to-br from-blue-700 to-cyan-500 px-7 py-8 text-center text-white">
-              <p className="text-sm font-black uppercase tracking-[0.25em] text-blue-100">
-                Coffee voucher
-              </p>
-              <h2 className="mt-3 text-3xl font-black">Enjoy your coffee</h2>
-              <p className="mt-2 text-sm font-medium text-blue-50">
-                Show this ticket at Fineprint to redeem.
+              <p className="mt-4 max-w-sm text-sm leading-relaxed text-honey-700/70">
+                Cozy bear-inspired hats for adventurers of all ages. Made with love, honey, and a little bit of whimsy.
               </p>
             </div>
-
-            <div className="p-7">
-              <div className="mx-auto grid h-44 w-44 grid-cols-7 gap-1 rounded-3xl border-4 border-blue-950 bg-white p-4">
-                {Array.from({ length: 49 }).map((_, index) => {
-                  const filled = [0, 1, 2, 4, 6, 7, 9, 10, 13, 14, 16, 18, 20, 22, 24, 25, 28, 30, 32, 34, 35, 38, 40, 42, 43, 44, 46, 48].includes(index);
-                  return (
-                    <span
-                      key={index}
-                      className={`rounded-sm ${filled ? 'bg-blue-950' : 'bg-blue-50'}`}
-                    />
-                  );
-                })}
-              </div>
-
-              <div className="mt-5 rounded-2xl bg-blue-50 p-4 text-center">
-                <p className="text-xs font-black uppercase tracking-[0.2em] text-blue-700">
-                  Voucher code
-                </p>
-                <p className="mt-1 text-xl font-black text-blue-950">{coffeeVoucher.code}</p>
-                <p className="mt-2 text-sm font-semibold text-blue-950/60">
-                  1 Fineprint Coffee Voucher
-                </p>
-              </div>
-
-              <div className="mt-5 grid gap-3">
-                <button
-                  type="button"
-                  onClick={() => window.print()}
-                  className="rounded-full bg-blue-700 px-5 py-3 text-sm font-black text-white transition hover:bg-blue-800"
-                >
-                  Download / Print Ticket
-                </button>
-                <button
-                  type="button"
-                  onClick={() => window.alert('Ticket saved to your Apple Wallet demo pass.')}
-                  className="rounded-full border border-blue-200 px-5 py-3 text-sm font-black text-blue-800 transition hover:bg-blue-50"
-                >
-                  Save ticket to iPhone
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setCoffeeVoucher(null)}
-                  className="text-sm font-black text-blue-700 hover:text-blue-900 hover:underline"
-                >
-                  Close
-                </button>
-              </div>
+            <div>
+              <h4 className="font-display font-bold text-honey-900">Shop</h4>
+              <ul className="mt-4 space-y-2 text-sm text-honey-700/70">
+                <li><button type="button" onClick={() => scrollToSection('shop')} className="hover:text-honey-900">All Hats</button></li>
+                <li><button type="button" onClick={() => scrollToSection('collections')} className="hover:text-honey-900">Collections</button></li>
+                <li><button type="button" onClick={() => { setFilter('Kids'); scrollToSection('shop'); }} className="hover:text-honey-900">Kids</button></li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="font-display font-bold text-honey-900">Help</h4>
+              <ul className="mt-4 space-y-2 text-sm text-honey-700/70">
+                <li>Shipping & Returns</li>
+                <li>Size Guide</li>
+                <li>Contact Us</li>
+              </ul>
             </div>
           </div>
+          <div className="mt-10 border-t border-honey-200 pt-8 text-center text-sm text-honey-600/60">
+            © 2026 Hundred Acre Hats · A cozy corner of the forest · Made with 💛 and 🍯
+          </div>
         </div>
-      )}
-
-      <footer className="border-t border-blue-100 bg-white px-4 py-8 text-center text-sm text-blue-950/55">
-        © 2026 The Ripple Effect · Far-reaching effects from individual action.
       </footer>
+
+      {showCart && (
+        <div className="fixed inset-0 z-[60] flex justify-end bg-honey-900/40 backdrop-blur-sm">
+          <div className="flex h-full w-full max-w-md flex-col bg-bear-cream shadow-2xl">
+            <div className="flex items-center justify-between border-b-2 border-honey-200 p-6">
+              <h2 className="font-display text-2xl font-bold text-honey-900">
+                Your Cart 🛒
+              </h2>
+              <button
+                type="button"
+                onClick={() => setShowCart(false)}
+                className="rounded-full p-2 font-bold text-honey-700 transition hover:bg-honey-100"
+              >
+                ✕
+              </button>
+            </div>
+
+            <div className="flex-1 overflow-y-auto p-6">
+              {cart.length === 0 ? (
+                <div className="flex h-full flex-col items-center justify-center text-center">
+                  <span className="text-6xl">🐻</span>
+                  <p className="mt-4 font-display text-lg font-bold text-honey-800">Your cart is empty</p>
+                  <p className="mt-2 text-sm text-honey-600/70">Time to find a cozy hat!</p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setShowCart(false);
+                      scrollToSection('shop');
+                    }}
+                    className="btn-honey mt-6"
+                  >
+                    Browse Hats
+                  </button>
+                </div>
+              ) : (
+                <div className="space-y-4">
+                  {cart.map((item, index) => (
+                    <div key={`${item.id}-${item.color}`} className="flex gap-4 rounded-2xl border-2 border-honey-100 bg-white p-4">
+                      <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-xl bg-honey-50">
+                        <HatIllustration style={item.hatStyle} className="h-14 w-14" />
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <p className="font-display font-bold text-honey-900">{item.name}</p>
+                        <p className="text-sm text-honey-600/70">{item.color}</p>
+                        <p className="mt-1 font-bold text-honey-800">${item.price}</p>
+                        <div className="mt-2 flex items-center gap-3">
+                          <button
+                            type="button"
+                            onClick={() => updateQty(index, -1)}
+                            className="flex h-7 w-7 items-center justify-center rounded-full bg-honey-100 font-bold text-honey-800 hover:bg-honey-200"
+                          >
+                            −
+                          </button>
+                          <span className="font-bold">{item.qty}</span>
+                          <button
+                            type="button"
+                            onClick={() => updateQty(index, 1)}
+                            className="flex h-7 w-7 items-center justify-center rounded-full bg-honey-100 font-bold text-honey-800 hover:bg-honey-200"
+                          >
+                            +
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => removeFromCart(index)}
+                            className="ml-auto text-xs font-semibold text-bear-red hover:underline"
+                          >
+                            Remove
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {cart.length > 0 && (
+              <div className="border-t-2 border-honey-200 p-6">
+                <div className="flex items-center justify-between">
+                  <span className="font-display text-lg font-bold text-honey-900">Total</span>
+                  <span className="font-display text-2xl font-bold text-honey-900">${cartTotal.toFixed(2)}</span>
+                </div>
+                {cartTotal >= 50 && (
+                  <p className="mt-2 text-sm font-semibold text-forest-600">🎉 You qualify for free shipping!</p>
+                )}
+                <button
+                  type="button"
+                  onClick={() => window.alert('Thank you! Your cozy hats are on their way. 🐻🍯')}
+                  className="btn-bear mt-4 w-full"
+                >
+                  Checkout
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 }
